@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar Mandhani — Product Strategist & Systems Builder</title>
+    <meta name="description" content="I build products and systems that feel intuitive to people and make sense at scale. Product Strategy, UX Thinking, Systems Design.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAF8;
+            --bg-alt: #F2F1ED;
+            --text: #1A1A18;
+            --text-secondary: #6B6B65;
+            --accent: #2D2D2A;
+            --accent-warm: #B8860B;
+            --border: #E0DFD9;
+            --white: #FFFFFF;
+            --radius: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(250, 250, 248, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+        nav.scrolled { box-shadow: 0 1px 20px rgba(0,0,0,0.04); }
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .nav-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* ── SECTIONS ── */
+        section { padding: 6rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 64px;
+        }
+        .hero-content { max-width: 720px; }
+        .hero-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-warm);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.2s;
+        }
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.35s;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.75;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.5s;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.65s;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            border: 1.5px solid var(--accent);
+        }
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--text);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+        .btn-secondary:hover {
+            border-color: var(--text);
+        }
+
+        /* ── ABOUT ── */
+        .about { background: var(--bg-alt); }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-warm);
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+        }
+        .about-text p strong { color: var(--text); font-weight: 500; }
+
+        .highlight-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+        .highlight-card .award-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #FEF9E7;
+            border: 1px solid #F0E0A0;
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-warm);
+            margin-bottom: 1.25rem;
+        }
+        .highlight-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+        .highlight-card p {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            line-height: 1.65;
+        }
+        .stat-row {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .stat-item .num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6rem;
+            color: var(--text);
+        }
+        .stat-item .label {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 0.15rem;
+        }
+
+        /* ── EXPERIENCE ── */
+        .timeline { position: relative; max-width: 700px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+        .timeline-item {
+            padding-left: 2.5rem;
+            padding-bottom: 3rem;
+            position: relative;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 8px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent-warm);
+            border: 2px solid var(--bg);
+        }
+        .timeline-role {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 0.15rem;
+        }
+        .timeline-company {
+            font-size: 0.9rem;
+            color: var(--accent-warm);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        .timeline-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+        }
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            line-height: 1.65;
+        }
+
+        /* ── PROJECTS ── */
+        .projects { background: var(--bg-alt); }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+        .project-card:hover {
+            border-color: var(--accent-warm);
+            transform: translateY(-3px);
+        }
+        .project-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-warm);
+            background: #FEF9E7;
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        .project-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.65rem;
+        }
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+        .project-card .link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-warm);
+            text-decoration: none;
+            transition: gap 0.2s;
+        }
+        .project-card .link:hover { gap: 0.6rem; }
+
+        /* ── WHAT I OFFER ── */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .offer-card {
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: border-color 0.25s;
+        }
+        .offer-card:hover { border-color: var(--accent-warm); }
+        .offer-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+        }
+        .offer-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+        .offer-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ── HOW I THINK ── */
+        .philosophy { background: var(--bg-alt); }
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 800px;
+        }
+        .philosophy-item {
+            padding: 1.5rem;
+            border-left: 2px solid var(--accent-warm);
+        }
+        .philosophy-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .philosophy-item p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ── CONTACT ── */
+        .contact { text-align: center; }
+        .contact .section-title { margin-bottom: 1rem; }
+        .contact-subtitle {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.05rem;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: 1.5px solid var(--border);
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s;
+        }
+        .contact-links a:hover {
+            border-color: var(--accent-warm);
+            color: var(--accent-warm);
+        }
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .social-row a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .social-row a:hover { color: var(--accent-warm); }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 768px) {
+            section { padding: 4rem 1.5rem; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: rgba(250,250,248,0.97);
+                backdrop-filter: blur(20px);
+                padding: 1.5rem 2rem;
+                gap: 1.25rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .hamburger { display: block; }
+            .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .philosophy-grid { grid-template-columns: 1fr; }
+            .hero { min-height: auto; padding-top: 8rem; padding-bottom: 4rem; }
+            .stat-row { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">Sagar Mandhani</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#offer">What I Offer</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="container hero-content">
+        <div class="hero-label">Product Strategist · Systems Builder</div>
+        <h1>I build products and systems that feel intuitive to people and make sense at scale.</h1>
+        <p>Over nine years across political technology, blue-collar platforms, mental health products, and large-scale skilling systems — always asking the same question: how do we design things that genuinely work for people?</p>
+        <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Get in Touch</a>
+            <a href="#projects" class="btn btn-secondary">View Work</a>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <div class="section-label">About</div>
+                <h2 class="section-title">Clarity first, then speed.</h2>
+                <p>My journey started at <strong>IIT Bombay</strong>, took me to a trading desk in Amsterdam, and then back to India — where I realized I wanted to build things that make a difference, not just make money.</p>
+                <p>I've since worked across political consulting, HRTech, mental health, and the social sector. Through each domain, I've honed a consistent skill: <strong>breaking down complex, messy problems into simple, structured flows</strong> that teams can actually execute.</p>
+                <p>I work at the intersection of <strong>user psychology, product thinking, and systems design</strong>. My strength is in 0→1 and 1→N thinking — shaping what should be built and how it should evolve.</p>
+                <p>I care deeply about why users behave a certain way, where friction exists, how parts of a system connect end-to-end, and what will still work 2–3 years from now.</p>
+            </div>
+            <div class="reveal" style="transition-delay: 0.15s;">
+                <div class="highlight-card">
+                    <div class="award-badge">🏆 Google Play Best App for Good 2021</div>
+                    <h3>being: your mental health friend</h3>
+                    <p>Created after losing a friend in 2020, realizing many people struggle to deal with their feelings — often because of stigma. The app became a hyper-personalised mental wellness companion.</p>
+                    <div class="stat-row">
+                        <div class="stat-item">
+                            <div class="num">100K+</div>
+                            <div class="label">People helped</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="num">9+</div>
+                            <div class="label">Years in product</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="num">6+</div>
+                            <div class="label">Domains</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+    <div class="container">
+        <div class="section-label reveal">Experience</div>
+        <h2 class="section-title reveal">Where I've built things</h2>
+        <div class="timeline reveal">
+            <div class="timeline-item">
+                <div class="timeline-role">Fundraising & Strategic Partnerships</div>
+                <div class="timeline-company">PanIIT Alumni Foundation, Bangalore</div>
+                <div class="timeline-date">2024 – Present</div>
+                <div class="timeline-desc">Mobilizing CSR and philanthropic capital from IT/ITeS, Pharma, BFSI, and alumni networks to fund vocational skilling programs — nursing, ITI, Kaushal Colleges — for underprivileged youth across India. Building structured funding products and donor pipelines with a product-thinking approach to philanthropy.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-role">Co-founder & Product Lead</div>
+                <div class="timeline-company">being: your mental health friend</div>
+                <div class="timeline-date">2020 – 2023</div>
+                <div class="timeline-desc">Built and led the product that won Google Play India's Best App for Good 2021. Managed product, people, processes, and finance. Helped 100,000+ people access personalized mental health support.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-role">Product Manager</div>
+                <div class="timeline-company">BetterPlace (HRTech)</div>
+                <div class="timeline-date">2019 – 2021</div>
+                <div class="timeline-desc">Built products for blue-collar workers — hiring, background verification, and financial tools. Also worked on ASEEM, a national hiring portal. Developed systems thinking around scalable workforce platforms.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-role">Associate Product Manager</div>
+                <div class="timeline-company">Jarvis Technologies (Political Consulting)</div>
+                <div class="timeline-date">2017 – 2019</div>
+                <div class="timeline-desc">Built a political ERP product ecosystem — apps, dashboards, and data tools for large-scale election operations. First deep experience in product management and 0→1 building.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-role">Trader</div>
+                <div class="timeline-company">Flow Traders, Amsterdam</div>
+                <div class="timeline-date">2016 – 2017</div>
+                <div class="timeline-desc">Campus placement from IIT Bombay to one of the world's largest ETF trading firms. Realized early that meaning mattered more than money — pivoted back to India to build things.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+    <div class="container">
+        <div class="section-label reveal">Projects</div>
+        <h2 class="section-title reveal">Things I've built</h2>
+        <div class="projects-grid reveal">
+            <div class="project-card">
+                <div class="project-tag">Mental Health · Award Winner</div>
+                <h3>being: your mental health friend</h3>
+                <p>A hyper-personalized mental wellness app that became Google Play India's Best App for Good 2021. Built from personal loss into a product that helped 100K+ people worldwide.</p>
+                <a href="https://being.app" target="_blank" class="link">Visit →</a>
+            </div>
+            <div class="project-card">
+                <div class="project-tag">HRTech · Government</div>
+                <h3>ASEEM / BetterPlace Jobs</h3>
+                <p>National-scale hiring portal and blue-collar job platform. Designed workflows for hiring, background checks, and financial management for India's informal workforce.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-tag">Political Tech · Stealth</div>
+                <h3>Political ERP Ecosystem</h3>
+                <p>End-to-end digital infrastructure for large-scale election operations — voter data management, field force coordination, real-time dashboards, and communications.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-tag">Social Impact · Skilling</div>
+                <h3>PanIIT Vocational Programs</h3>
+                <p>Designed fundraising products and structured CSR engagement models for nursing, ITI, and Kaushal College programs reaching underserved youth across India.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-tag">Community · AI</div>
+                <h3>Future & AI</h3>
+                <p>Community platform exploring the intersection of AI and the future of work — courses, bootcamps, and community engagement around emerging technology.</p>
+                <a href="https://futureandai.com" target="_blank" class="link">Visit →</a>
+            </div>
+            <div class="project-card">
+                <div class="project-tag">Exploration · D2C</div>
+                <h3>Clean-Label Foods (Research)</h3>
+                <p>Deep-dive into India's clean-label D2C market — A2 bilona ghee, NMR-verified honey — with category-level moat analysis and go-to-market sequencing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT I OFFER -->
+<section class="offer" id="offer">
+    <div class="container">
+        <div class="section-label reveal">What I Offer</div>
+        <h2 class="section-title reveal">How I can help</h2>
+        <div class="offer-grid reveal">
+            <div class="offer-card">
+                <div class="offer-icon">🔍</div>
+                <h3>Product Strategy</h3>
+                <p>From ideation to launch — diagnosing root problems, identifying the right opportunities, shaping product vision, and building an actionable roadmap that scales.</p>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">🧠</div>
+                <h3>User Research & UX</h3>
+                <p>Understanding your audience deeply — their needs, pain points, and behaviors — then designing experiences that feel intuitive and drive engagement.</p>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">🚀</div>
+                <h3>Growth & Monetization</h3>
+                <p>Optimizing your product for growth, fixing monetization strategy, and unlocking value to achieve sustainable, profitable outcomes.</p>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">⚙️</div>
+                <h3>Systems & Operations</h3>
+                <p>Building cohesive business systems, streamlining processes, and creating operational structures that reduce long-term complexity.</p>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">🧭</div>
+                <h3>Leadership & Clarity</h3>
+                <p>Having experienced startup ups and downs and worked with mental health professionals, I guide on maintaining a healthy mindset and making clear-headed decisions.</p>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">🤝</div>
+                <h3>Fractional Product Lead</h3>
+                <p>Embedded product leadership for your team — 8 hours/week of focused strategic thinking, product reviews, and hands-on guidance without a full-time hire.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW I THINK -->
+<section class="philosophy" id="philosophy">
+    <div class="container">
+        <div class="section-label reveal">How I Think</div>
+        <h2 class="section-title reveal">Not a traditional operator.<br>A builder of clarity, systems, and experiences.</h2>
+        <div class="philosophy-grid reveal">
+            <div class="philosophy-item">
+                <h4>User behavior first</h4>
+                <p>I start by understanding why people do what they do — motivations, friction points, and real-world constraints.</p>
+            </div>
+            <div class="philosophy-item">
+                <h4>End-to-end systems</h4>
+                <p>I think in connected systems, not isolated features. How do all the pieces work together today and three years from now?</p>
+            </div>
+            <div class="philosophy-item">
+                <h4>Clarity before speed</h4>
+                <p>Most teams optimize for velocity. I optimize for making sure we're building the right thing first, then moving fast.</p>
+            </div>
+            <div class="philosophy-item">
+                <h4>Long-term by default</h4>
+                <p>I design processes and structures that reduce complexity over time — not band-aids that create more work later.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-label reveal">Let's Connect</div>
+        <h2 class="section-title reveal">Building something where the user really matters?</h2>
+        <p class="contact-subtitle reveal">I'd love to hear about it. Whether it's a product question, a collaboration idea, or just a good conversation.</p>
+        <div class="contact-links reveal">
+            <a href="https://topmate.io/saga" target="_blank">📆 Book a Call</a>
+            <a href="mailto:sagarm@skiff.com">📨 Email Me</a>
+            <a href="https://wa.me/917999170568?text=Hello%2C%20I'd%20like%20to%20have%20a%20conversation." target="_blank">💬 WhatsApp</a>
+        </div>
+        <div class="social-row reveal">
+            <a href="https://linkedin.com/in/sagarmandhani" target="_blank">LinkedIn</a>
+            <a href="https://instagram.com/product.thinkers" target="_blank">Product Thinkers</a>
+            <a href="https://instagram.com/sagar.mandhani" target="_blank">Instagram</a>
+            <a href="https://www.youtube.com/watch?v=ksdC3JnwxiU" target="_blank">Podcast</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Sagar Mandhani · IIT Bombay '16 · Bangalore, India</p>
+</footer>
+
+<script>
+    // Nav scroll shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
