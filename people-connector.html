@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>People Connector</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --border: #e8e6df;
+    --border-strong: #d4d1c8;
+    --text: #1a1916;
+    --text-secondary: #6b6860;
+    --text-tertiary: #a09d96;
+    --accent: #2d5a8e;
+    --accent-light: #e8f0f9;
+    --accent-hover: #234972;
+    --success: #2d6a4f;
+    --success-bg: #e8f5ee;
+    --error: #8b2020;
+    --error-bg: #fdf0f0;
+    --info-bg: #eef4fb;
+    --tag-work-bg: #e8f0f9; --tag-work-tx: #1a3d6b;
+    --tag-friend-bg: #e8f5ee; --tag-friend-tx: #1a4d30;
+    --tag-mentor-bg: #f0ebfb; --tag-mentor-tx: #3d1a6b;
+    --tag-family-bg: #fef3e8; --tag-family-tx: #6b3a1a;
+    --tag-default-bg: #f0efe9; --tag-default-tx: #4a4840;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-brand {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topbar-brand span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--bg); border-color: var(--border-strong); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-danger { color: var(--error); border-color: #f0c0c0; }
+  .btn-danger:hover { background: var(--error-bg); }
+  .btn-icon {
+    padding: 8px;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+  }
+
+  /* ── Main layout ── */
+  .main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+  /* ── Stats ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .stat-num {
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Search + filters ── */
+  .search-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .search-bar svg { color: var(--text-tertiary); flex-shrink: 0; }
+  .search-bar input {
+    border: none;
+    outline: none;
+    background: none;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    width: 100%;
+  }
+  .search-bar input::placeholder { color: var(--text-tertiary); }
+
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .filter-btn {
+    padding: 5px 14px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* ── Grid ── */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .person-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.25s ease both;
+  }
+  .person-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+  .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+  .card-name { font-size: 15px; font-weight: 500; color: var(--text); }
+  .card-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .card-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-meta-row svg { flex-shrink: 0; color: var(--text-tertiary); }
+
+  /* ── Empty / loading ── */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--text-secondary);
+  }
+  .empty-state svg { margin-bottom: 12px; opacity: 0.3; }
+  .empty-state p { font-size: 14px; }
+
+  .loading-spinner {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  /* ── Toast ── */
+  .toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 9999;
+  }
+  .toast {
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+    animation: slideUp 0.2s ease;
+    max-width: 320px;
+  }
+  @keyframes slideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .toast-ok { background: var(--success-bg); color: var(--success); border: 1px solid #a8d5bc; }
+  .toast-err { background: var(--error-bg); color: var(--error); border: 1px solid #f0b0b0; }
+  .toast-info { background: var(--info-bg); color: var(--accent); border: 1px solid #b8d4f0; }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    z-index: 500;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    backdrop-filter: blur(2px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 580px;
+    padding: 2rem;
+    position: relative;
+    box-shadow: var(--shadow-md);
+    animation: modalIn 0.2s ease;
+    margin: auto;
+  }
+  @keyframes modalIn { from { opacity:0; transform:scale(0.97); } to { opacity:1; transform:none; } }
+  .modal-title {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    background: none; border: none;
+    cursor: pointer; color: var(--text-secondary);
+    padding: 4px;
+    border-radius: var(--radius);
+    transition: background 0.15s;
+  }
+  .modal-close:hover { background: var(--bg); }
+
+  /* ── Form ── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+  .field input, .field textarea, .field select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--accent); background: var(--surface); }
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .section-divider {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 1.25rem 0 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .tag-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-option {
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tag-option:hover { border-color: var(--accent); color: var(--accent); }
+  .tag-option.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .add-tag-row { display: flex; gap: 8px; margin-top: 8px; }
+  .add-tag-row input { flex: 1; padding: 6px 10px; font-size: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; }
+  .add-tag-row input:focus { border-color: var(--accent); }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Detail modal ── */
+  .detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 1.5rem; }
+  .detail-avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 500; font-family: 'DM Mono', monospace; flex-shrink: 0; }
+  .detail-name { font-size: 20px; font-weight: 500; }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+  .detail-section { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; }
+  .detail-row { display: flex; gap: 12px; padding: 6px 0; font-size: 13px; align-items: flex-start; }
+  .detail-key { color: var(--text-secondary); min-width: 120px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+  .detail-key svg { flex-shrink: 0; }
+  .detail-val { color: var(--text); word-break: break-word; }
+  .detail-val a { color: var(--accent); text-decoration: none; }
+  .detail-val a:hover { text-decoration: underline; }
+  .detail-actions { display: flex; gap: 8px; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+  /* ── Config banner ── */
+  .config-banner {
+    background: var(--info-bg);
+    border: 1px solid #b8d4f0;
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .config-banner code {
+    font-family: 'DM Mono', monospace;
+    background: rgba(45,90,142,0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .main { padding: 1rem; }
+    .topbar { padding: 0 1rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid .full { grid-column: 1; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    People Connector
+    <span>Humans DB</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" id="sync-btn" onclick="loadPeople(true)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+      Sync
+    </button>
+    <button class="btn btn-primary" onclick="openAddModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add person
+    </button>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="config-banner" id="config-banner" style="display:none">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Set your proxy URL: open this file, find <code>PROXY_URL</code> at the top of the script, and replace it with your Cloudflare Worker URL.
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="s-total">—</div><div class="stat-label">Total</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-work">—</div><div class="stat-label">Work</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-friends">—</div><div class="stat-label">Friends</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-mentors">—</div><div class="stat-label">Mentors</div></div>
+  </div>
+
+  <div class="search-bar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="search-input" placeholder="Search name, company, city, education, tags…" oninput="renderCards()">
+  </div>
+
+  <div class="filter-row" id="filter-row">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('Close Friend Currently',this)">Close friends</button>
+    <button class="filter-btn" onclick="setFilter('Mentor',this)">Mentors</button>
+    <button class="filter-btn" onclick="setFilter('colleague',this)">Colleagues</button>
+    <button class="filter-btn" onclick="setFilter('Family',this)">Family</button>
+    <button class="filter-btn" onclick="setFilter('Friend/Acquaintance',this)">Acquaintances</button>
+  </div>
+
+  <div class="people-grid" id="people-grid">
+    <div class="loading-spinner">Loading your contacts…</div>
+  </div>
+</div>
+
+<!-- Add / Edit modal -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Add new person</div>
+    <button class="modal-close" onclick="closeModals()" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="form-grid">
+      <div class="field full"><label>Full name *</label><input id="f-name" placeholder="e.g. Priya Sharma"></div>
+      <div class="field"><label>Email</label><input id="f-email" type="email" placeholder="email@example.com"></div>
+      <div class="field"><label>Phone</label><input id="f-phone" placeholder="+91 98765 43210"></div>
+      <div class="field"><label>Current city</label><input id="f-city" placeholder="e.g. Bangalore"></div>
+      <div class="field"><label>Hometown</label><input id="f-hometown" placeholder="e.g. Bhopal"></div>
+      <div class="field full"><label>Education</label><input id="f-edu" placeholder="e.g. IIT Bombay, DPS Bhopal"></div>
+      <div class="field full"><label>Companies</label><input id="f-company" placeholder="e.g. Deloitte (current), Bain (past)"></div>
+      <div class="field full"><label>Profession</label><input id="f-profession" placeholder="e.g. Product Manager"></div>
+      <div class="field full"><label>Profile link</label><input id="f-link" type="url" placeholder="https://linkedin.com/in/…"></div>
+      <div class="field full"><label>First contact / how you met</label><input id="f-firstcontact" placeholder="e.g. Bangalore event, March 2024"></div>
+      <div class="field full"><label>Talk about</label><input id="f-talkabout" placeholder="e.g. product strategy, running"></div>
+      <div class="field full"><label>Notes</label><textarea id="f-notes" placeholder="Context, follow-ups, shared history…"></textarea></div>
+    </div>
+
+    <div class="section-divider">Relationship type</div>
+    <div class="tag-picker" id="rel-picker"></div>
+
+    <div class="section-divider">Tags</div>
+    <div class="tag-picker" id="tag-picker"></div>
+    <div class="add-tag-row">
+      <input id="new-tag-input" placeholder="Add custom tag…">
+      <button class="btn" onclick="addCustomTag()" style="padding:6px 12px;font-size:12px">+ Add</button>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" onclick="closeModals()">Cancel</button>
+      <button class="btn btn-primary" id="save-btn" onclick="savePerson()">Save to Notion</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal" style="max-width:620px">
+    <button class="modal-close" onclick="closeModals()" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+/* ── CONFIG — replace with your Cloudflare Worker URL after setup ── */
+const PROXY_URL = 'notionworker.sagar-md-tf.workers.dev';
+const DB_ID = 'e4a4f496-0395-4b73-ad39-5e7b04815812';
+const NOTION_VERSION = '2022-06-28';
+
+/* ── State ── */
+let people = [];
+let customTags = JSON.parse(localStorage.getItem('pc_ctags') || '[]');
+let activeFilter = 'all';
+let editingId = null;
+let selRels = [];
+let selTags = [];
+
+/* ── Avatar colors ── */
+const ABGS = ['#e8f0f9','#e8f5ee','#f0ebfb','#fef3e8','#faece7','#eaf4e8'];
+const ATXS = ['#1a3d6b','#1a4d30','#3d1a6b','#6b3a1a','#6b1a1a','#1a4d1a'];
+function initials(n){ return n.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?'; }
+function avatarColors(n){ const i=n.charCodeAt(0)%ABGS.length; return {bg:ABGS[i],tx:ATXS[i]}; }
+
+/* ── Tag styles ── */
+const REL_STYLES = {
+  'Close Friend Currently':'background:#faece7;color:#6b1a1a',
+  'Mentor':'background:#f0ebfb;color:#3d1a6b',
+  'Family':'background:#fef3e8;color:#6b3a1a',
+  'Friend/Acquaintance':'background:#f0efe9;color:#4a4840',
+  'We work/have worked together professionally':'background:#e8f0f9;color:#1a3d6b',
+  'Current Collaborator':'background:#e8f5ee;color:#1a4d30',
+};
+function tagStyle(t){ return REL_STYLES[t]||'background:#f0efe9;color:#4a4840'; }
+
+/* ── Toast ── */
+function showToast(msg, type='ok'){
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(), 4000);
+}
+
+/* ── API via proxy ── */
+async function notionAPI(path, method='GET', body=null){
+  if(!PROXY_URL || PROXY_URL === 'YOUR_CLOUDFLARE_WORKER_URL'){
+    document.getElementById('config-banner').style.display='flex';
+    throw new Error('Proxy URL not configured — see banner above');
+  }
+  const res = await fetch(PROXY_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ path, method, body })
+  });
+  if(!res.ok){
+    const e = await res.json().catch(()=>({}));
+    throw new Error(e.message || 'API error '+res.status);
+  }
+  return res.json();
+}
+
+/* ── Map Notion page → person object ── */
+function pageToP(page){
+  const p = page.properties;
+  const txt = (k,t) => {
+    const prop=p[k]; if(!prop) return t==='ms'?[]:'';
+    if(t==='title') return prop.title?.map(x=>x.plain_text).join('')||'';
+    if(t==='rt') return prop.rich_text?.map(x=>x.plain_text).join('')||'';
+    if(t==='email') return prop.email||'';
+    if(t==='phone') return prop.phone_number||'';
+    if(t==='url') return prop.url||'';
+    if(t==='ms') return prop.multi_select?.map(x=>x.name)||[];
+    return '';
+  };
+  return {
+    id: page.id, notionUrl: page.url,
+    name: txt('Name','title'),
+    email: txt('Email','email'),
+    phone: txt('Phone','phone'),
+    city: txt('Current City','rt'),
+    hometown: txt('Hometown','rt'),
+    education: txt('Education','rt'),
+    contactRaw: txt('Contact/Email/Phone Number','rt'),
+    company: txt('Company/Companies','ms'),
+    profession: txt('Profession','ms'),
+    relationshipType: txt('Relationship Type','ms'),
+    tags: txt('Tags','ms'),
+    firstContact: txt('First Contact','rt'),
+    talkAbout: txt('Talk about','rt'),
+    notes: txt('Notes','rt'),
+    link: txt('Link to Profile','url'),
+    birthday: txt('Birthday','rt'),
+  };
+}
+
+/* ── Load all contacts ── */
+async function loadPeople(isRefresh=false){
+  const btn = document.getElementById('sync-btn');
+  const grid = document.getElementById('people-grid');
+  btn.disabled = true;
+  btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg> Syncing…`;
+  grid.innerHTML = '<div class="loading-spinner">Fetching your contacts from Notion…</div>';
+  try {
+    let all=[], cursor=undefined, hasMore=true;
+    while(hasMore){
+      const body = {page_size:100};
+      if(cursor) body.start_cursor = cursor;
+      const res = await notionAPI('/databases/'+DB_ID+'/query','POST',body);
+      all = [...all, ...res.results];
+      hasMore = res.has_more;
+      cursor = res.next_cursor;
+    }
+    people = all.map(pageToP).filter(p=>p.name);
+    renderCards();
+    if(isRefresh) showToast('Synced '+people.length+' contacts','ok');
+  } catch(e){
+    grid.innerHTML = `<div class="empty-state"><p>${e.message}</p></div>`;
+    showToast(e.message,'err');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg> Sync`;
+  }
+}
+
+/* ── Render cards ── */
+function setFilter(f, el){
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
+
+function renderCards(){
+  const q = document.getElementById('search-input').value.toLowerCase().trim();
+  const grid = document.getElementById('people-grid');
+  const filtered = people.filter(p=>{
+    const matchQ = !q || [p.name,p.email,p.city,p.hometown,p.education,p.contactRaw,p.notes,p.talkAbout,...p.company,...p.relationshipType,...p.tags].some(v=>(v||'').toLowerCase().includes(q));
+    const matchF = activeFilter==='all'
+      || p.relationshipType.includes(activeFilter)
+      || p.tags.includes(activeFilter)
+      || (activeFilter==='colleague' && p.relationshipType.some(r=>r.includes('professionally')||r.includes('Collaborator')));
+    return matchQ && matchF;
+  });
+  document.getElementById('s-total').textContent = people.length;
+  document.getElementById('s-work').textContent = people.filter(p=>p.relationshipType.some(r=>r.includes('professionally')||r.includes('Collaborator'))).length;
+  document.getElementById('s-friends').textContent = people.filter(p=>p.relationshipType.some(r=>r.includes('Friend'))).length;
+  document.getElementById('s-mentors').textContent = people.filter(p=>p.relationshipType.includes('Mentor')).length;
+  if(!filtered.length){
+    grid.innerHTML = `<div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>${people.length?'No matches found':'No contacts loaded yet'}</p></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map((p,i)=>{
+    const ac = avatarColors(p.name);
+    const rel = p.relationshipType[0]||'';
+    const relTag = rel ? `<span class="tag" style="${tagStyle(rel)}">${rel.length>30?rel.slice(0,28)+'…':rel}</span>` : '';
+    const topCo = p.company[0]||'';
+    const cityLine = [p.city,p.hometown].filter(Boolean).join(' · ');
+    return `<div class="person-card" onclick="openDetail('${p.id}')" style="animation-delay:${i*0.03}s">
+      <div class="card-top">
+        <div class="avatar" style="background:${ac.bg};color:${ac.tx}">${initials(p.name)}</div>
+        <div><div class="card-name">${p.name}</div><div class="card-sub">${topCo||p.profession[0]||cityLine||'—'}</div></div>
+      </div>
+      <div class="card-tags">${relTag}</div>
+      <div class="card-meta">
+        ${cityLine?`<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${cityLine}</div>`:''}
+        ${p.email?`<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>${p.email}</div>`:''}
+        ${p.education?`<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>${p.education.split(',')[0]}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── Pickers ── */
+const REL_TYPES = ['We have talked once professionally','We work/have worked together professionally','Prospective Collaborator','Current Collaborator','Prospective Client','We have talked 1/2 times casually','Friend/Acquaintance','Close Friend Currently','Close Friend in the past','Friend in the past- Low Contact','Friend of Friend','First Call Pending','In common community group','Social Media Influencer','Mentor','Mentee','Famous Personality / Mentor - Virtual','Product Leader','Only chatted on text','Family','IITB Alumni','PARFI Contact','Partner'];
+const BASE_TAGS = ['Product Management','Founder','IITB','Data Science','Consultant','Operations','Healthcare','AI/ML','Education','Music','Marketing','Creative','Strategy','IIMA','Bhopal','Philosophy','SRCC','Stoa','Influencer','Technology','Author','Web3','Growth','Community','Fundraise','Analytics','Coding','Venture Capital','Designer','Bangalore','Mumbai'];
+
+function buildRelPicker(){
+  document.getElementById('rel-picker').innerHTML = REL_TYPES.map(t=>
+    `<button class="tag-option${selRels.includes(t)?' selected':''}" onclick="toggleRel('${t.replace(/'/g,"\\'")}')"><span style="font-size:11px">${t}</span></button>`
+  ).join('');
+}
+function buildTagPicker(){
+  const all = [...BASE_TAGS,...customTags.filter(t=>!BASE_TAGS.includes(t))];
+  document.getElementById('tag-picker').innerHTML = all.map(t=>
+    `<button class="tag-option${selTags.includes(t)?' selected':''}" onclick="toggleTag('${t.replace(/'/g,"\\'")}')"><span style="font-size:11px">${t}</span></button>`
+  ).join('');
+}
+function toggleRel(t){ selRels.includes(t)?selRels=selRels.filter(x=>x!==t):selRels.push(t); buildRelPicker(); }
+function toggleTag(t){ selTags.includes(t)?selTags=selTags.filter(x=>x!==t):selTags.push(t); buildTagPicker(); }
+function addCustomTag(){
+  const inp = document.getElementById('new-tag-input');
+  const val = inp.value.trim();
+  if(!val) return;
+  if(!customTags.includes(val)&&!BASE_TAGS.includes(val)){ customTags.push(val); localStorage.setItem('pc_ctags',JSON.stringify(customTags)); }
+  if(!selTags.includes(val)) selTags.push(val);
+  inp.value=''; buildTagPicker();
+}
+
+/* ── Add / Edit ── */
+function openAddModal(id){
+  editingId = id||null; selRels=[]; selTags=[];
+  document.getElementById('modal-title').textContent = id?'Edit person':'Add new person';
+  document.getElementById('save-btn').textContent = id?'Save changes':'Save to Notion';
+  ['f-name','f-email','f-phone','f-city','f-hometown','f-edu','f-company','f-profession','f-link','f-firstcontact','f-talkabout','f-notes'].forEach(fid=>{ const el=document.getElementById(fid); if(el) el.value=''; });
+  if(id){
+    const p = people.find(x=>x.id===id);
+    if(p){
+      document.getElementById('f-name').value=p.name||'';
+      document.getElementById('f-email').value=p.email||'';
+      document.getElementById('f-phone').value=p.phone||'';
+      document.getElementById('f-city').value=p.city||'';
+      document.getElementById('f-hometown').value=p.hometown||'';
+      document.getElementById('f-edu').value=p.education||'';
+      document.getElementById('f-company').value=p.company.join(', ')||'';
+      document.getElementById('f-profession').value=p.profession.join(', ')||'';
+      document.getElementById('f-link').value=p.link||'';
+      document.getElementById('f-firstcontact').value=p.firstContact||'';
+      document.getElementById('f-talkabout').value=p.talkAbout||'';
+      document.getElementById('f-notes').value=p.notes||'';
+      selRels=[...(p.relationshipType||[])];
+      selTags=[...(p.tags||[])];
+    }
+  }
+  buildRelPicker(); buildTagPicker();
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function notionProps(f){
+  const props = {'Name':{title:[{text:{content:f.name}}]}};
+  if(f.email) props['Email']={email:f.email};
+  if(f.phone) props['Phone']={phone_number:f.phone};
+  if(f.city) props['Current City']={rich_text:[{text:{content:f.city}}]};
+  if(f.hometown) props['Hometown']={rich_text:[{text:{content:f.hometown}}]};
+  if(f.education) props['Education']={rich_text:[{text:{content:f.education}}]};
+  if(f.firstContact) props['First Contact']={rich_text:[{text:{content:f.firstContact}}]};
+  if(f.talkAbout) props['Talk about']={rich_text:[{text:{content:f.talkAbout}}]};
+  if(f.notes) props['Notes']={rich_text:[{text:{content:f.notes}}]};
+  if(f.link) props['Link to Profile']={url:f.link};
+  if(f.relationshipType?.length) props['Relationship Type']={multi_select:f.relationshipType.map(n=>({name:n}))};
+  if(f.tags?.length) props['Tags']={multi_select:f.tags.map(n=>({name:n}))};
+  return props;
+}
+
+async function savePerson(){
+  const name = document.getElementById('f-name').value.trim();
+  if(!name){ document.getElementById('f-name').focus(); return; }
+  const saveBtn = document.getElementById('save-btn');
+  saveBtn.disabled=true; saveBtn.textContent='Saving…';
+  const fields = {
+    name, email:document.getElementById('f-email').value.trim(),
+    phone:document.getElementById('f-phone').value.trim(),
+    city:document.getElementById('f-city').value.trim(),
+    hometown:document.getElementById('f-hometown').value.trim(),
+    education:document.getElementById('f-edu').value.trim(),
+    firstContact:document.getElementById('f-firstcontact').value.trim(),
+    talkAbout:document.getElementById('f-talkabout').value.trim(),
+    notes:document.getElementById('f-notes').value.trim(),
+    link:document.getElementById('f-link').value.trim(),
+    relationshipType:selRels, tags:selTags,
+    company:[], profession:[]
+  };
+  const props = notionProps(fields);
+  try {
+    if(editingId){
+      await notionAPI('/pages/'+editingId,'PATCH',{properties:props});
+      const idx = people.findIndex(p=>p.id===editingId);
+      if(idx>=0) people[idx]={...people[idx],...fields,id:editingId};
+      showToast('Updated in Notion','ok');
+    } else {
+      const res = await notionAPI('/pages','POST',{parent:{database_id:DB_ID},properties:props});
+      people.unshift({...fields,id:res.id,notionUrl:res.url,company:[],profession:[]});
+      showToast('Added to your Humans DB','ok');
+    }
+    closeModals(); renderCards();
+  } catch(e){
+    showToast('Save failed: '+e.message,'err');
+  } finally {
+    saveBtn.disabled=false;
+    saveBtn.textContent=editingId?'Save changes':'Save to Notion';
+  }
+}
+
+/* ── Detail view ── */
+function openDetail(id){
+  const p = people.find(x=>x.id===id); if(!p) return;
+  const ac = avatarColors(p.name);
+  const tags = [...(p.relationshipType||[]),...(p.tags||[])].slice(0,5).map(t=>`<span class="tag" style="${tagStyle(t)}">${t.length>32?t.slice(0,30)+'…':t}</span>`).join('');
+  const row = (icon,label,val) => {
+    if(!val||(Array.isArray(val)&&!val.length)) return '';
+    const v = Array.isArray(val)?val.join(', '):val;
+    return `<div class="detail-row"><div class="detail-key">${icon}${label}</div><div class="detail-val">${v}</div></div>`;
+  };
+  const ico = (d) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;flex-shrink:0">${d}</svg>`;
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-header">
+      <div class="detail-avatar" style="background:${ac.bg};color:${ac.tx}">${initials(p.name)}</div>
+      <div><div class="detail-name">${p.name}</div><div class="detail-tags">${tags}</div></div>
+    </div>
+    <div class="detail-section">
+      ${row(ico('<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>'), 'Email', p.email)}
+      ${row(ico('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>'), 'Phone', p.phone||p.contactRaw)}
+      ${row(ico('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'), 'Current city', p.city)}
+      ${row(ico('<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'), 'Hometown', p.hometown)}
+      ${row(ico('<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'), 'Education', p.education)}
+      ${row(ico('<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2"/>'), 'Companies', p.company)}
+      ${row(ico('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'), 'Profession', p.profession)}
+      ${p.link?`<div class="detail-row"><div class="detail-key">${ico('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>')}Profile</div><div class="detail-val"><a href="${p.link}" target="_blank" rel="noopener">${p.link}</a></div></div>`:''}
+      ${row(ico('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'), 'First contact', p.firstContact)}
+      ${row(ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'), 'Talk about', p.talkAbout)}
+      ${row(ico('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>'), 'Notes', p.notes)}
+      ${p.notionUrl?`<div class="detail-row"><div class="detail-key">${ico('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>')}Notion</div><div class="detail-val"><a href="${p.notionUrl}" target="_blank" rel="noopener">Open full page →</a></div></div>`:''}
+    </div>
+    <div class="detail-actions">
+      <button class="btn btn-primary" onclick="closeModals();openAddModal('${p.id}')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit
+      </button>
+      <button class="btn btn-danger" onclick="archivePerson('${p.id}')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        Archive
+      </button>
+    </div>`;
+  document.getElementById('detail-modal').classList.add('open');
+}
+
+async function archivePerson(id){
+  if(!confirm('Archive this contact in Notion? It can be recovered from Notion trash.')) return;
+  try {
+    await notionAPI('/pages/'+id,'PATCH',{archived:true});
+    people = people.filter(p=>p.id!==id);
+    closeModals(); renderCards();
+    showToast('Contact archived in Notion','ok');
+  } catch(e){ showToast('Archive failed: '+e.message,'err'); }
+}
+
+function closeModals(){
+  document.getElementById('add-modal').classList.remove('open');
+  document.getElementById('detail-modal').classList.remove('open');
+}
+
+/* ── Keyboard ── */
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModals(); });
+
+/* ── Init ── */
+loadPeople();
+</script>
+</body>
+</html>
