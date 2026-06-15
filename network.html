@@ -509,7 +509,7 @@
 
   <div class="search-bar">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="text" id="search-input" placeholder="Search name, company, city, education, tags…" oninput="renderCards()">
+    <input type="text" id="search-input" placeholder="Search name, company, city, education, tags…" oninput="debouncedRender()">
   </div>
 
   <div class="filter-row" id="filter-row">
@@ -582,15 +582,6 @@
 /* ── Password protection ── */
 const PASSWORD_HASH = '0d2025c09c925c3b2313a22411d61153f58129ebfab4b26dc165122549f71925';
 
-function hashPassword(str) {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = ((hash << 5) - hash) + str.charCodeAt(i);
-    hash |= 0;
-  }
-  return Math.abs(hash).toString(16).padStart(8,'0');
-}
-
 async function sha256(str) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -602,6 +593,7 @@ async function checkPassword() {
   if (hash === PASSWORD_HASH) {
     localStorage.setItem('pc_auth', hash);
     document.getElementById('lock-screen').style.display = 'none';
+    loadPeople();
   } else {
     document.getElementById('lock-error').style.display = 'block';
   }
@@ -611,10 +603,10 @@ async function initAuth() {
   const stored = localStorage.getItem('pc_auth');
   if (stored === PASSWORD_HASH) {
     document.getElementById('lock-screen').style.display = 'none';
+    return true;
   }
+  return false;
 }
-
-initAuth();
   
 /* ── CONFIG — replace with your Cloudflare Worker URL after setup ── */
 const PROXY_URL = 'https://notionworker.sagar-md-tf.workers.dev';
@@ -628,6 +620,15 @@ let activeFilter = 'all';
 let editingId = null;
 let selRels = [];
 let selTags = [];
+
+/* ── XSS escape ── */
+function escHtml(s){
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── Debounce ── */
+let _renderTimer;
+function debouncedRender(){ clearTimeout(_renderTimer); _renderTimer = setTimeout(renderCards, 150); }
 
 /* ── Avatar colors ── */
 const ABGS = ['#e8f0f9','#e8f5ee','#f0ebfb','#fef3e8','#faece7','#eaf4e8'];
@@ -749,7 +750,7 @@ function renderCards(){
   const q = document.getElementById('search-input').value.toLowerCase().trim();
   const grid = document.getElementById('people-grid');
   const filtered = people.filter(p=>{
-    const matchQ = !q || [p.name,p.email,p.city,p.hometown,p.education,p.contactRaw,p.notes,p.talkAbout,...p.company,...p.relationshipType,...p.tags].some(v=>(v||'').toLowerCase().includes(q));
+    const matchQ = !q || [p.name,p.email,p.city,p.hometown,p.education,p.contactRaw,p.notes,p.talkAbout,...p.company,...p.profession,...p.relationshipType,...p.tags].some(v=>(v||'').toLowerCase().includes(q));
     const matchF = activeFilter==='all'
       || p.relationshipType.includes(activeFilter)
       || p.tags.includes(activeFilter)
@@ -767,19 +768,20 @@ function renderCards(){
   grid.innerHTML = filtered.map((p,i)=>{
     const ac = avatarColors(p.name);
     const rel = p.relationshipType[0]||'';
-    const relTag = rel ? `<span class="tag" style="${tagStyle(rel)}">${rel.length>30?rel.slice(0,28)+'…':rel}</span>` : '';
+    const relTag = rel ? `<span class="tag" style="${escHtml(tagStyle(rel))}">${escHtml(rel.length>30?rel.slice(0,28)+'…':rel)}</span>` : '';
     const topCo = p.company[0]||'';
-    const cityLine = [p.city,p.hometown].filter(Boolean).join(' · ');
-    return `<div class="person-card" onclick="openDetail('${p.id}')" style="animation-delay:${i*0.03}s">
+    const cityLine = [p.city,p.hometown].filter(Boolean).map(escHtml).join(' · ');
+    const delay = Math.min(i*0.03, 0.6);
+    return `<div class="person-card" data-id="${escHtml(p.id)}" style="animation-delay:${delay}s">
       <div class="card-top">
-        <div class="avatar" style="background:${ac.bg};color:${ac.tx}">${initials(p.name)}</div>
-        <div><div class="card-name">${p.name}</div><div class="card-sub">${topCo||p.profession[0]||cityLine||'—'}</div></div>
+        <div class="avatar" style="background:${escHtml(ac.bg)};color:${escHtml(ac.tx)}">${escHtml(initials(p.name))}</div>
+        <div><div class="card-name">${escHtml(p.name)}</div><div class="card-sub">${escHtml(topCo||p.profession[0]||'')||cityLine||'—'}</div></div>
       </div>
       <div class="card-tags">${relTag}</div>
       <div class="card-meta">
         ${cityLine?`<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${cityLine}</div>`:''}
-        ${p.email?`<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>${p.email}</div>`:''}
-        ${p.education?`<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>${p.education.split(',')[0]}</div>`:''}
+        ${p.email?`<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>${escHtml(p.email)}</div>`:''}
+        ${p.education?`<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>${escHtml(p.education.split(',')[0])}</div>`:''}
       </div>
     </div>`;
   }).join('');
@@ -851,6 +853,8 @@ function notionProps(f){
   if(f.talkAbout) props['Talk about']={rich_text:[{text:{content:f.talkAbout}}]};
   if(f.notes) props['Notes']={rich_text:[{text:{content:f.notes}}]};
   if(f.link) props['Link to Profile']={url:f.link};
+  if(f.company?.length) props['Company/Companies']={multi_select:f.company.map(n=>({name:n}))};
+  if(f.profession?.length) props['Profession']={multi_select:f.profession.map(n=>({name:n}))};
   if(f.relationshipType?.length) props['Relationship Type']={multi_select:f.relationshipType.map(n=>({name:n}))};
   if(f.tags?.length) props['Tags']={multi_select:f.tags.map(n=>({name:n}))};
   return props;
@@ -872,7 +876,8 @@ async function savePerson(){
     notes:document.getElementById('f-notes').value.trim(),
     link:document.getElementById('f-link').value.trim(),
     relationshipType:selRels, tags:selTags,
-    company:[], profession:[]
+    company: document.getElementById('f-company').value.trim().split(',').map(s=>s.trim()).filter(Boolean),
+    profession: document.getElementById('f-profession').value.trim().split(',').map(s=>s.trim()).filter(Boolean),
   };
   const props = notionProps(fields);
   try {
@@ -896,20 +901,25 @@ async function savePerson(){
 }
 
 /* ── Detail view ── */
+let _detailId = null;
+
 function openDetail(id){
   const p = people.find(x=>x.id===id); if(!p) return;
+  _detailId = id;
   const ac = avatarColors(p.name);
-  const tags = [...(p.relationshipType||[]),...(p.tags||[])].slice(0,5).map(t=>`<span class="tag" style="${tagStyle(t)}">${t.length>32?t.slice(0,30)+'…':t}</span>`).join('');
+  const tags = [...(p.relationshipType||[]),...(p.tags||[])].slice(0,5).map(t=>`<span class="tag" style="${escHtml(tagStyle(t))}">${escHtml(t.length>32?t.slice(0,30)+'…':t)}</span>`).join('');
   const row = (icon,label,val) => {
     if(!val||(Array.isArray(val)&&!val.length)) return '';
-    const v = Array.isArray(val)?val.join(', '):val;
-    return `<div class="detail-row"><div class="detail-key">${icon}${label}</div><div class="detail-val">${v}</div></div>`;
+    const v = Array.isArray(val)?escHtml(val.join(', ')):escHtml(val);
+    return `<div class="detail-row"><div class="detail-key">${icon}${escHtml(label)}</div><div class="detail-val">${v}</div></div>`;
   };
   const ico = (d) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;flex-shrink:0">${d}</svg>`;
+  const safeLink = p.link && (p.link.startsWith('https://') || p.link.startsWith('http://')) ? p.link : '';
+  const safeNotionUrl = p.notionUrl && (p.notionUrl.startsWith('https://') || p.notionUrl.startsWith('http://')) ? p.notionUrl : '';
   document.getElementById('detail-content').innerHTML = `
     <div class="detail-header">
-      <div class="detail-avatar" style="background:${ac.bg};color:${ac.tx}">${initials(p.name)}</div>
-      <div><div class="detail-name">${p.name}</div><div class="detail-tags">${tags}</div></div>
+      <div class="detail-avatar" style="background:${escHtml(ac.bg)};color:${escHtml(ac.tx)}">${escHtml(initials(p.name))}</div>
+      <div><div class="detail-name">${escHtml(p.name)}</div><div class="detail-tags">${tags}</div></div>
     </div>
     <div class="detail-section">
       ${row(ico('<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>'), 'Email', p.email)}
@@ -919,22 +929,25 @@ function openDetail(id){
       ${row(ico('<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'), 'Education', p.education)}
       ${row(ico('<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2"/>'), 'Companies', p.company)}
       ${row(ico('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'), 'Profession', p.profession)}
-      ${p.link?`<div class="detail-row"><div class="detail-key">${ico('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>')}Profile</div><div class="detail-val"><a href="${p.link}" target="_blank" rel="noopener">${p.link}</a></div></div>`:''}
+      ${safeLink?`<div class="detail-row"><div class="detail-key">${ico('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>')}Profile</div><div class="detail-val"><a href="${escHtml(safeLink)}" target="_blank" rel="noopener noreferrer">${escHtml(safeLink)}</a></div></div>`:''}
       ${row(ico('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'), 'First contact', p.firstContact)}
+      ${p.birthday?row(ico('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'), 'Birthday', p.birthday):''}
       ${row(ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'), 'Talk about', p.talkAbout)}
       ${row(ico('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>'), 'Notes', p.notes)}
-      ${p.notionUrl?`<div class="detail-row"><div class="detail-key">${ico('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>')}Notion</div><div class="detail-val"><a href="${p.notionUrl}" target="_blank" rel="noopener">Open full page →</a></div></div>`:''}
+      ${safeNotionUrl?`<div class="detail-row"><div class="detail-key">${ico('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>')}Notion</div><div class="detail-val"><a href="${escHtml(safeNotionUrl)}" target="_blank" rel="noopener noreferrer">Open full page →</a></div></div>`:''}
     </div>
     <div class="detail-actions">
-      <button class="btn btn-primary" onclick="closeModals();openAddModal('${p.id}')">
+      <button class="btn btn-primary" id="detail-edit-btn">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         Edit
       </button>
-      <button class="btn btn-danger" onclick="archivePerson('${p.id}')">
+      <button class="btn btn-danger" id="detail-archive-btn">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
         Archive
       </button>
     </div>`;
+  document.getElementById('detail-edit-btn').addEventListener('click', ()=>{ closeModals(); openAddModal(_detailId); });
+  document.getElementById('detail-archive-btn').addEventListener('click', ()=>archivePerson(_detailId));
   document.getElementById('detail-modal').classList.add('open');
 }
 
@@ -953,13 +966,17 @@ function closeModals(){
   document.getElementById('detail-modal').classList.remove('open');
 }
 
+/* ── Card click delegation ── */
+document.getElementById('people-grid').addEventListener('click', e=>{
+  const card = e.target.closest('.person-card');
+  if(card) openDetail(card.dataset.id);
+});
+
 /* ── Keyboard ── */
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModals(); });
 
 /* ── Init ── */
-initAuth().then(() => {
-  if (localStorage.getItem('pc_auth') === PASSWORD_HASH) loadPeople();
-});
+initAuth().then(authed => { if(authed) loadPeople(); });
 </script>
 </body>
 </html>
