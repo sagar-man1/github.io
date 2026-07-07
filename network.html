@@ -127,7 +127,11 @@
     border-radius: var(--radius-lg);
     padding: 1rem 1.25rem;
     box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.15s;
   }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .stat-card.active { border-color: var(--accent); background: var(--accent-light); }
   .stat-num {
     font-size: 26px;
     font-weight: 500;
@@ -355,6 +359,38 @@
   }
   .field input:focus, .field textarea:focus { border-color: var(--accent); background: var(--surface); }
   .field textarea { resize: vertical; min-height: 80px; }
+  .suggest-field { position: relative; }
+  .suggest-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    display: none;
+    max-height: 190px;
+    overflow-y: auto;
+    padding: 4px;
+    z-index: 700;
+  }
+  .suggest-menu.open { display: block; }
+  .suggest-option {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 7px 9px;
+    text-align: left;
+    border-radius: 8px;
+  }
+  .suggest-option:hover { background: var(--accent-light); color: var(--accent); }
+  .suggest-option.add-new { color: var(--success); font-weight: 600; }
 
   .section-divider {
     font-size: 12px;
@@ -499,12 +535,184 @@
     color: var(--text-tertiary);
   }
 
+  /* ── ADHD-friendly action surfaces ── */
+  .activation-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .activation-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 0.9rem;
+  }
+  .activation-title { font-size: 15px; font-weight: 600; }
+  .activation-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .activation-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .activation-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .quick-add {
+    display: grid;
+    grid-template-columns: minmax(160px, 1.4fr) minmax(140px, 1fr) minmax(140px, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .quick-add input {
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+  .quick-add input:focus { border-color: var(--accent); background: var(--surface); }
+  .next-step-lane {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .next-step {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem;
+    background: var(--bg);
+    min-height: 96px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .next-step:hover { border-color: var(--accent); background: var(--surface); }
+  .next-step-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .next-step-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .next-step-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .next-step-note { font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin-bottom: 8px; }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .icon-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-light); }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .micro-btn {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--text-secondary);
+    padding: 4px 9px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .micro-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .bulk-toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin: -0.5rem 0 1rem;
+    box-shadow: var(--shadow);
+    flex-wrap: wrap;
+  }
+  .bulk-toolbar.open { display: flex; }
+  .bulk-toolbar input {
+    min-width: 160px;
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+    font: inherit;
+    font-size: 13px;
+  }
+  .bulk-count { font-size: 12px; color: var(--text-secondary); margin-right: auto; }
+  .person-card.selecting { cursor: default; }
+  .select-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+  }
+  .person-card { position: relative; }
+  .script-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    color: var(--text);
+  }
+  .checklist {
+    display: grid;
+    gap: 8px;
+    margin: 0.75rem 0;
+  }
+  .check-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .check-item input { margin-top: 3px; accent-color: var(--accent); }
+  .gentle-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--success-bg);
+    border: 1px solid #c8e6d4;
+    border-radius: var(--radius);
+    padding: 0.65rem 0.75rem;
+    margin-top: 0.75rem;
+  }
+
   @media (max-width: 600px) {
     .main { padding: 1rem; }
     .topbar { padding: 0 1rem; }
     .form-grid { grid-template-columns: 1fr; }
     .form-grid .full { grid-column: 1; }
     .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .activation-head { flex-direction: column; }
+    .quick-add { grid-template-columns: 1fr; }
+    .next-step-lane { grid-template-columns: 1fr; }
   }
   .lock-screen {
   position: fixed; inset: 0;
@@ -568,11 +776,34 @@
     Set your proxy URL: open this file, find <code>PROXY_URL</code> at the top of the script, and replace it with your Cloudflare Worker URL.
   </div>
 
+  <section class="activation-panel" aria-label="Quick relationship actions">
+    <div class="activation-head">
+      <div>
+        <div class="activation-title">One small relationship move</div>
+        <div class="activation-sub">Capture the thought before it disappears, or start with a prepared next step.</div>
+      </div>
+      <div class="activation-actions">
+        <button class="btn" onclick="openActionModal('quick-followup')">Follow-up script</button>
+        <button class="btn" onclick="openActionModal('meeting-template')">Meeting prep</button>
+      </div>
+    </div>
+    <div class="quick-add">
+      <input id="qa-name" placeholder="Name">
+      <input id="qa-context" placeholder="Context, city, role, email, link">
+      <input id="qa-next" placeholder="Next tiny action">
+      <button class="btn btn-primary" onclick="quickAddPerson()">Quick add</button>
+    </div>
+    <div class="next-step-lane" id="next-step-lane"></div>
+    <div class="activation-footer">
+      <button class="btn" onclick="shuffleNextSteps()">Shuffle</button>
+    </div>
+  </section>
+
   <div class="stats-row">
-    <div class="stat-card"><div class="stat-num" id="s-total">—</div><div class="stat-label">Total</div></div>
-    <div class="stat-card"><div class="stat-num" id="s-work">—</div><div class="stat-label">Work</div></div>
-    <div class="stat-card"><div class="stat-num" id="s-friends">—</div><div class="stat-label">Friends</div></div>
-    <div class="stat-card"><div class="stat-num" id="s-mentors">—</div><div class="stat-label">Mentors</div></div>
+    <div class="stat-card active" data-stat="total" onclick="setStatFilter('total')" role="button" tabindex="0"><div class="stat-num" id="s-total">—</div><div class="stat-label">Total</div></div>
+    <div class="stat-card" data-stat="work" onclick="setStatFilter('work')" role="button" tabindex="0"><div class="stat-num" id="s-work">—</div><div class="stat-label">Work</div></div>
+    <div class="stat-card" data-stat="friends" onclick="setStatFilter('friends')" role="button" tabindex="0"><div class="stat-num" id="s-friends">—</div><div class="stat-label">Friends</div></div>
+    <div class="stat-card" data-stat="mentors" onclick="setStatFilter('mentors')" role="button" tabindex="0"><div class="stat-num" id="s-mentors">—</div><div class="stat-label">Mentors</div></div>
   </div>
 
   <div class="search-bar">
@@ -612,6 +843,14 @@
     </div>
   </div>
 
+  <div class="bulk-toolbar open" id="bulk-toolbar">
+    <button class="btn" id="bulk-toggle-btn" onclick="toggleSelectMode()">Select multiple</button>
+    <span class="bulk-count" id="bulk-count">0 selected</span>
+    <input id="bulk-tag-input" placeholder="Tag selected people, e.g. Nearby">
+    <button class="btn btn-primary" onclick="applyBulkTag()">Add tag</button>
+    <button class="btn" onclick="clearSelection()">Clear</button>
+  </div>
+
   <div class="toolbar-row">
     <div class="result-count" id="result-count"></div>
     <div class="toolbar-controls">
@@ -641,7 +880,11 @@
       <div class="field full"><label>Full name *</label><input id="f-name" placeholder="e.g. Priya Sharma"></div>
       <div class="field"><label>Email</label><input id="f-email" type="email" placeholder="email@example.com"></div>
       <div class="field"><label>Phone</label><input id="f-phone" placeholder="+91 98765 43210"></div>
-      <div class="field"><label>Current city</label><input id="f-city" placeholder="e.g. Bangalore"></div>
+      <div class="field suggest-field">
+        <label>Current city</label>
+        <input id="f-city" placeholder="Type or add a city" autocomplete="off" oninput="renderCitySuggestions()" onfocus="renderCitySuggestions()">
+        <div class="suggest-menu" id="city-suggestions"></div>
+      </div>
       <div class="field"><label>Hometown</label><input id="f-hometown" placeholder="e.g. Bhopal"></div>
       <div class="field full"><label>Education</label><input id="f-edu" placeholder="e.g. IIT Bombay, DPS Bhopal"></div>
       <div class="field full"><label>Companies</label><input id="f-company" placeholder="e.g. Deloitte (current), Bain (past)"></div>
@@ -676,6 +919,17 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- Action modal -->
+<div class="modal-overlay" id="action-modal">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-title" id="action-title">Next step</div>
+    <button class="modal-close" onclick="closeModals()" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div id="action-content"></div>
   </div>
 </div>
 
@@ -721,13 +975,20 @@ const NOTION_VERSION = '2022-06-28';
 let people = [];
 let customTags = JSON.parse(localStorage.getItem('pc_ctags') || '[]');
 let activeFilters = new Set();
+let statFilter = 'total';
 let editingId = null;
 let selRels = [];
 let selTags = [];
+let moveShuffleSeed = Number(localStorage.getItem('pc_move_shuffle') || '0');
+let selectMode = false;
+let selectedPeople = new Set();
 
 /* ── XSS escape ── */
 function escHtml(s){
   return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escAttr(s){
+  return escHtml(s).replace(/'/g,'&#39;');
 }
 
 /* ── Debounce ── */
@@ -750,6 +1011,34 @@ const REL_STYLES = {
   'Current Collaborator':'background:#e8f5ee;color:#1a4d30',
 };
 function tagStyle(t){ return REL_STYLES[t]||'background:#f0efe9;color:#4a4840'; }
+
+const DEFAULT_CITIES = ['Bangalore','Mumbai','Delhi','Gurgaon','Noida','Pune','Hyderabad','Chennai','Kolkata','Ahmedabad','Bhopal','Indore','Jaipur','Goa','London','New York','San Francisco','Singapore','Dubai'];
+function splitList(value){
+  return (value||'').split(',').map(s=>s.trim()).filter(Boolean);
+}
+function cityOptions(){
+  const fromPeople = people.flatMap(p=>splitList((p.city||'').replace(/ · /g, ',')));
+  return [...new Set([...DEFAULT_CITIES, ...fromPeople])].sort((a,b)=>a.localeCompare(b));
+}
+function renderCitySuggestions(){
+  const input=document.getElementById('f-city');
+  const menu=document.getElementById('city-suggestions');
+  if(!input||!menu) return;
+  const q=input.value.trim().toLowerCase();
+  const options=cityOptions().filter(c=>!q||c.toLowerCase().includes(q)).slice(0,8);
+  const exact=cityOptions().some(c=>c.toLowerCase()===q);
+  const cityButton=(city,extraClass='')=>`<button type="button" class="suggest-option ${extraClass}" onclick="pickCity(decodeURIComponent('${encodeURIComponent(city)}'))">${escHtml(city)}</button>`;
+  const addNew=q&&!exact ? [`<button type="button" class="suggest-option add-new" onclick="pickCity(decodeURIComponent('${encodeURIComponent(input.value.trim())}'))">Add "${escHtml(input.value.trim())}"</button>`] : [];
+  menu.innerHTML=[
+    ...options.map(c=>cityButton(c)),
+    ...addNew
+  ].join('');
+  menu.classList.toggle('open', !!menu.innerHTML);
+}
+function pickCity(city){
+  document.getElementById('f-city').value=city;
+  document.getElementById('city-suggestions').classList.remove('open');
+}
 
 /* ── Toast ── */
 function showToast(msg, type='ok'){
@@ -797,7 +1086,7 @@ function pageToP(page){
     name: txt('Name','title'),
     email: txt('Email','email'),
     phone: txt('Phone','phone'),
-    city: txt('Current City','rt') || txt('Cities','ms').join(' · '),
+    city: txt('Current City','ms').join(' · ') || txt('Current City','rt') || txt('Cities','ms').join(' · '),
     hometown: txt('Hometown','rt'),
     education: txt('Education','rt'),
     contactRaw: txt('Contact/Email/Phone Number','rt'),
@@ -896,6 +1185,28 @@ function toggleMoreFilters(btn){
   btn.textContent=isOpen?'More ▾':'Less ▴';
 }
 
+function isWorkContact(p){
+  return p.relationshipType.some(r=>r.includes('professionally')||r.includes('Collaborator'));
+}
+function isFriendContact(p){ return p.relationshipType.some(r=>r.includes('Friend')); }
+function isMentorContact(p){ return p.relationshipType.includes('Mentor'); }
+function matchesStatFilter(p){
+  if(statFilter==='work') return isWorkContact(p);
+  if(statFilter==='friends') return isFriendContact(p);
+  if(statFilter==='mentors') return isMentorContact(p);
+  return true;
+}
+function setStatFilter(filter){
+  statFilter=filter;
+  updateStatCards();
+  renderCards();
+}
+function updateStatCards(){
+  document.querySelectorAll('.stat-card[data-stat]').forEach(card=>{
+    card.classList.toggle('active', card.dataset.stat===statFilter);
+  });
+}
+
 function renderCards(){
   const q = document.getElementById('search-input').value.toLowerCase().trim();
   const grid = document.getElementById('people-grid');
@@ -906,7 +1217,7 @@ function renderCards(){
       || p.tags.some(t=>activeFilters.has(t))
       || (activeFilters.has('colleague') && p.relationshipType.some(r=>r.includes('professionally')||r.includes('Collaborator')))
       || (activeFilters.has('__birthdays') && (()=>{ const d=daysUntilBirthday(parseBirthday(p.birthday)); return d!==null && d<=30; })());
-    return matchQ && matchF;
+    return matchQ && matchF && matchesStatFilter(p);
   });
   const sortBy = document.getElementById('sort-select').value;
   if(sortBy==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
@@ -921,9 +1232,12 @@ function renderCards(){
   document.getElementById('result-count').textContent =
     people.length ? `Showing ${filtered.length} of ${people.length}${nf?` · ${nf} filter${nf>1?'s':''} active`:''}` : '';
   document.getElementById('s-total').textContent = people.length || 0;
-  document.getElementById('s-work').textContent = people.filter(p=>p.relationshipType.some(r=>r.includes('professionally')||r.includes('Collaborator'))).length || 0;
-  document.getElementById('s-friends').textContent = people.filter(p=>p.relationshipType.some(r=>r.includes('Friend'))).length || 0;
-  document.getElementById('s-mentors').textContent = people.filter(p=>p.relationshipType.includes('Mentor')).length || 0;
+  document.getElementById('s-work').textContent = people.filter(isWorkContact).length || 0;
+  document.getElementById('s-friends').textContent = people.filter(isFriendContact).length || 0;
+  document.getElementById('s-mentors').textContent = people.filter(isMentorContact).length || 0;
+  updateStatCards();
+  renderNextSteps(filtered);
+  updateBulkUI();
   if(!filtered.length){
     grid.innerHTML = `<div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>${people.length?'No matches found':'No contacts loaded yet'}</p></div>`;
     return;
@@ -942,7 +1256,8 @@ function renderCards(){
       p.education ? `<div class="card-meta-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>${escHtml(p.education.split(',')[0])}</div>` : '',
     ].filter(Boolean);
     const delay = Math.min(i*0.03, 0.6);
-    return `<div class="person-card" data-id="${escHtml(p.id)}" style="animation-delay:${delay}s">
+    return `<div class="person-card${selectMode?' selecting':''}" data-id="${escHtml(p.id)}" style="animation-delay:${delay}s">
+      ${selectMode?`<input class="select-check" type="checkbox" ${selectedPeople.has(p.id)?'checked':''} onclick="event.stopPropagation();togglePersonSelection('${escHtml(p.id)}',this.checked)">`:''}
       <div class="card-top">
         <div class="avatar" style="background:${escHtml(ac.bg)};color:${escHtml(ac.tx)}">${escHtml(initials(p.name))}</div>
         <div>
@@ -954,6 +1269,11 @@ function renderCards(){
       <div class="card-tags">${relTag}${bdayBadge}</div>
       ${metaRows.length?`<div class="card-meta">${metaRows.join('')}</div>`:''}
       ${talkChips}
+      <div class="card-actions">
+        <button class="micro-btn" onclick="event.stopPropagation();openActionModal('initial','${escHtml(p.id)}')">First meeting</button>
+        <button class="micro-btn" onclick="event.stopPropagation();openActionModal('followup','${escHtml(p.id)}')">Follow-up</button>
+        <button class="micro-btn" onclick="event.stopPropagation();openActionModal('reconnect','${escHtml(p.id)}')">Reconnect</button>
+      </div>
     </div>`;
   }).join('');
 }
@@ -978,9 +1298,134 @@ function exportCSV(){
   showToast('Exported '+rows.length+' contacts','ok');
 }
 
+function renderNextSteps(source){
+  const lane=document.getElementById('next-step-lane');
+  if(!lane) return;
+  const used=new Set();
+  const pick=(candidates,salt)=>{
+    const pool=candidates.filter(p=>p&&!used.has(p.id));
+    if(!pool.length) return null;
+    const chosen=pool[(moveShuffleSeed+salt)%pool.length];
+    used.add(chosen.id);
+    return chosen;
+  };
+  const firstCall=pick([
+    ...source.filter(p=>p.relationshipType.includes('First Call Pending')),
+    ...source.filter(p=>p.relationshipType.includes('Only chatted on text')),
+    ...source
+  ],0);
+  const follow=pick([
+    ...source.filter(p=>p.firstContact || p.talkAbout || p.notes),
+    ...source
+  ],3);
+  const mentor=pick([
+    ...source.filter(p=>p.relationshipType.includes('Mentor') || p.relationshipType.includes('Product Leader')),
+    ...source.filter(p=>p.relationshipType.some(r=>r.includes('Collaborator')||r.includes('professionally'))),
+    ...source
+  ],7);
+  const picks=[
+    {k:'Start',p:firstCall,title:'Do first meeting',note:'Open with context, ask 2 questions, write one note.' ,mode:'initial'},
+    {k:'Close loop',p:follow,title:'Send follow-up',note:'Use the script, personalize one line, send.' ,mode:'followup'},
+    {k:'Nudge',p:mentor,title:'Ask one specific thing',note:'Make the ask concrete so it is easier to answer.' ,mode:'reconnect'},
+  ];
+  lane.innerHTML=picks.map(item=>{
+    if(!item.p) return `<div class="next-step"><div class="next-step-kicker">${item.k}</div><div class="next-step-name">${item.title}</div><div class="next-step-note">No obvious contact yet. Search or quick add one.</div><button class="micro-btn" onclick="document.getElementById('search-input').focus()">Find person</button></div>`;
+    return `<div class="next-step" onclick="openDetail('${escHtml(item.p.id)}')" title="Open profile">
+      <div class="next-step-top">
+        <div>
+          <div class="next-step-kicker">${item.k}</div>
+          <div class="next-step-name">${escHtml(item.p.name)}</div>
+        </div>
+        <button class="icon-btn" title="Edit profile" onclick="event.stopPropagation();openAddModal('${escHtml(item.p.id)}')" aria-label="Edit ${escHtml(item.p.name)}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </button>
+      </div>
+      <div class="next-step-note">${item.note}</div>
+      <button class="micro-btn" onclick="event.stopPropagation();openActionModal('${item.mode}','${escHtml(item.p.id)}')">${item.title}</button>
+    </div>`;
+  }).join('');
+}
+
+function shuffleNextSteps(){
+  moveShuffleSeed += 1 + Math.floor(Math.random()*11);
+  localStorage.setItem('pc_move_shuffle', String(moveShuffleSeed));
+  renderCards();
+}
+
+function updateBulkUI(){
+  const btn=document.getElementById('bulk-toggle-btn');
+  const count=document.getElementById('bulk-count');
+  if(btn) btn.textContent=selectMode?'Done selecting':'Select multiple';
+  if(count) count.textContent=`${selectedPeople.size} selected`;
+}
+
+function toggleSelectMode(){
+  selectMode=!selectMode;
+  if(!selectMode) selectedPeople.clear();
+  renderCards();
+}
+
+function togglePersonSelection(id, checked){
+  checked ? selectedPeople.add(id) : selectedPeople.delete(id);
+  updateBulkUI();
+}
+
+function clearSelection(){
+  selectedPeople.clear();
+  renderCards();
+}
+
+function ensureTagFilter(tag){
+  if(!tag) return;
+  if(!customTags.includes(tag)&&!BASE_TAGS.includes(tag)){
+    customTags.push(tag);
+    localStorage.setItem('pc_ctags',JSON.stringify(customTags));
+  }
+  if([...document.querySelectorAll('.filter-btn[data-filter]')].some(btn=>btn.dataset.filter===tag)) return;
+  const group=document.getElementById('more-filters');
+  if(!group) return;
+  const btn=document.createElement('button');
+  btn.className='filter-btn';
+  btn.dataset.filter=tag;
+  btn.textContent=tag;
+  btn.onclick=()=>setFilter(tag,btn);
+  group.appendChild(btn);
+}
+
+function renderCustomTagFilters(){
+  customTags.forEach(ensureTagFilter);
+}
+
+async function applyBulkTag(){
+  const tag=document.getElementById('bulk-tag-input').value.trim();
+  if(!tag){ document.getElementById('bulk-tag-input').focus(); return; }
+  if(selectedPeople.size===0){ showToast('Select at least one person first','info'); return; }
+  const ids=[...selectedPeople];
+  const targets=ids.map(id=>people.find(p=>p.id===id)).filter(Boolean);
+  const applyBtn=[...document.querySelectorAll('#bulk-toolbar .btn')].find(b=>b.textContent.trim()==='Add tag');
+  if(applyBtn){ applyBtn.disabled=true; applyBtn.textContent='Tagging...'; }
+  try{
+    await Promise.all(targets.map(p=>{
+      const tags=[...new Set([...(p.tags||[]),tag])];
+      return notionAPI('/pages/'+p.id,'PATCH',{properties:{'Tags':{multi_select:tags.map(name=>({name}))}}});
+    }));
+    targets.forEach(p=>{ p.tags=[...new Set([...(p.tags||[]),tag])]; });
+    ensureTagFilter(tag);
+    document.getElementById('bulk-tag-input').value='';
+    selectedPeople.clear();
+    selectMode=false;
+    renderCards();
+    showToast(`Tagged ${targets.length} people as ${tag}`,'ok');
+  }catch(e){
+    showToast('Tagging failed: '+e.message,'err');
+  }finally{
+    if(applyBtn){ applyBtn.disabled=false; applyBtn.textContent='Add tag'; }
+  }
+}
+
 /* ── Pickers ── */
 const REL_TYPES = ['We have talked once professionally','We work/have worked together professionally','Prospective Collaborator','Current Collaborator','Prospective Client','We have talked 1/2 times casually','Friend/Acquaintance','Close Friend Currently','Close Friend in the past','Friend in the past- Low Contact','Friend of Friend','First Call Pending','In common community group','Social Media Influencer','Mentor','Mentee','Famous Personality / Mentor - Virtual','Product Leader','Only chatted on text','Family','IITB Alumni','PARFI Contact','Partner'];
-const BASE_TAGS = ['Product Management','Founder','IITB','Data Science','Consultant','Operations','Healthcare','AI/ML','Education','Music','Marketing','Creative','Strategy','IIMA','Bhopal','Philosophy','SRCC','Stoa','Influencer','Technology','Author','Web3','Growth','Community','Fundraise','Analytics','Coding','Venture Capital','Designer','Bangalore','Mumbai'];
+const BASE_TAGS = ['Follow-up','Warm intro','Product Management','Founder','IITB','Data Science','Consultant','Operations','Healthcare','AI/ML','Education','Music','Marketing','Creative','Strategy','IIMA','Bhopal','Philosophy','SRCC','Stoa','Influencer','Technology','Author','Web3','Growth','Community','Fundraise','Analytics','Coding','Venture Capital','Designer','Bangalore','Mumbai'];
 
 function buildRelPicker(){
   document.getElementById('rel-picker').innerHTML = REL_TYPES.map(t=>
@@ -1001,7 +1446,161 @@ function addCustomTag(){
   if(!val) return;
   if(!customTags.includes(val)&&!BASE_TAGS.includes(val)){ customTags.push(val); localStorage.setItem('pc_ctags',JSON.stringify(customTags)); }
   if(!selTags.includes(val)) selTags.push(val);
+  ensureTagFilter(val);
   inp.value=''; buildTagPicker();
+}
+
+/* ── Quick actions ── */
+function matchField(text, labels){
+  const pattern = labels.join('|');
+  const re = new RegExp('(?:^|[,;|\\n])\\s*(?:'+pattern+')\\s*[:=-]\\s*([^,;|\\n]+)', 'i');
+  const m = text.match(re);
+  return m ? m[1].trim() : '';
+}
+
+function parseQuickContext(context){
+  const text=context||'';
+  const email=(text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]||'';
+  const phone=(text.match(/(?:\+\d{1,3}[\s-]?)?(?:\d[\s-]?){8,14}\d/)||[])[0]||'';
+  const link=(text.match(/https?:\/\/[^\s,;|]+/i)||[])[0]||'';
+  const explicitCity=matchField(text,['city','current city','based in','location']);
+  const city=explicitCity || cityOptions().find(c=>new RegExp('\\b'+c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(text)) || '';
+  const company=matchField(text,['company','org','organization','organisation','workplace']);
+  const profession=matchField(text,['role','title','profession','job']);
+  const education=matchField(text,['education','college','school','alma mater']);
+  const talkAbout=matchField(text,['talk about','topic','topics','interest','interests']);
+  const commonRoles=['Product Manager','Founder','Designer','Engineer','Consultant','Investor','Marketer','Writer','Student','Operator','Data Scientist'];
+  const inferredRole=profession || commonRoles.find(r=>new RegExp('\\b'+r.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(text)) || '';
+  const cleanContext=text
+    .replace(email,'')
+    .replace(phone,'')
+    .replace(link,'')
+    .replace(/\s{2,}/g,' ')
+    .trim();
+  return {email,phone,link,city,company,profession:inferredRole,education,talkAbout,cleanContext};
+}
+
+function quickAddPerson(){
+  const name=document.getElementById('qa-name').value.trim();
+  const context=document.getElementById('qa-context').value.trim();
+  const next=document.getElementById('qa-next').value.trim();
+  if(!name){ document.getElementById('qa-name').focus(); return; }
+  const parsed=parseQuickContext(context);
+  openAddModal();
+  document.getElementById('f-name').value=name;
+  document.getElementById('f-email').value=parsed.email;
+  document.getElementById('f-phone').value=parsed.phone;
+  document.getElementById('f-city').value=parsed.city;
+  document.getElementById('f-edu').value=parsed.education;
+  document.getElementById('f-company').value=parsed.company;
+  document.getElementById('f-profession').value=parsed.profession;
+  document.getElementById('f-link').value=parsed.link;
+  document.getElementById('f-talkabout').value=parsed.talkAbout;
+  document.getElementById('f-firstcontact').value=parsed.cleanContext || context;
+  document.getElementById('f-notes').value=next ? 'Next tiny action: '+next : '';
+  selRels=['First Call Pending'];
+  selTags=['Follow-up'];
+  buildRelPicker(); buildTagPicker();
+  document.getElementById('qa-name').value='';
+  document.getElementById('qa-context').value='';
+  document.getElementById('qa-next').value='';
+  document.getElementById('f-email').focus();
+}
+
+function getPerson(id){ return people.find(x=>x.id===id) || null; }
+
+function actionScript(mode,p){
+  const name=p?.name || 'them';
+  const topic=p?.talkAbout || p?.notes || p?.profession?.[0] || 'what they are working on';
+  if(mode==='initial') return `Before the call:
+1. One-line context: ${p?.firstContact || 'How we met / why we are talking'}
+2. One useful topic: ${topic}
+3. One small outcome: learn where I can be helpful
+
+Opening:
+Hi ${name}, glad we could do this. I had you noted from ${p?.firstContact || 'our earlier context'}, and I would love to understand what you are focused on these days.
+
+Questions:
+- What has most of your attention right now?
+- What kind of people or ideas are useful for you these days?
+- Is there anything I can send or introduce after this?
+
+After the call:
+Write one note here, then send one follow-up within 24 hours.`;
+  if(mode==='followup') return `Hi ${name},
+
+Really enjoyed speaking with you. I especially liked hearing about ${topic}.
+
+As promised / based on our conversation, I wanted to send:
+- [link, intro, note, or resource]
+
+No rush to respond. I will keep an eye out for anything relevant on my side too.
+
+Best,
+Sagar`;
+  if(mode==='reconnect') return `Hi ${name},
+
+You came to mind because of ${topic}. Hope you have been well.
+
+Small specific ask / reason for reaching out:
+- [one concrete question, update, intro, or article]
+
+Would be happy to catch up briefly sometime, but no pressure.`;
+  if(mode==='quick-followup') return `Hi [Name],
+
+Good speaking with you. One thing that stayed with me was [specific detail].
+
+Sending over [resource / intro / next step]. No rush on this.
+
+Best,
+Sagar`;
+  return `10-minute prep:
+1. Why this person, why now?
+2. What do I remember about them?
+3. What is one generous thing I can offer?
+4. What is one concrete question I can ask?
+5. What note will I write immediately after?`;
+}
+
+function openActionModal(mode,id){
+  const p=id ? getPerson(id) : null;
+  const titles={
+    initial:'Initial meeting',
+    followup:'Follow-up',
+    reconnect:'Reconnect',
+    'quick-followup':'Follow-up script',
+    'meeting-template':'Meeting prep'
+  };
+  const script=actionScript(mode,p);
+  const personLine=p ? `<div class="gentle-note">For ${escHtml(p.name)}${p.talkAbout ? ' · Talk about: '+escHtml(p.talkAbout) : ''}</div>` : '';
+  const emailButton=p?.email ? `<a class="btn" href="mailto:${escHtml(p.email)}?subject=${encodeURIComponent('Following up')}&body=${encodeURIComponent(actionScript(mode,p))}">Open email</a>` : '';
+  document.getElementById('action-title').textContent=titles[mode]||'Next step';
+  document.getElementById('action-content').innerHTML=`
+    ${personLine}
+    <div class="checklist">
+      <label class="check-item"><input type="checkbox">I know why I am reaching out.</label>
+      <label class="check-item"><input type="checkbox">The next action can be done in under 10 minutes.</label>
+      <label class="check-item"><input type="checkbox">I only need to personalize one line before sending.</label>
+    </div>
+    <div class="script-box" id="action-script">${escHtml(script)}</div>
+    <div class="form-actions">
+      <button class="btn" onclick="copyActionScript()">Copy script</button>
+      ${emailButton}
+      ${p?`<button class="btn btn-primary" onclick="closeModals();openAddModal('${escHtml(p.id)}')">Add note</button>`:''}
+    </div>
+    <div class="gentle-note">If this does not happen today, nothing broke. The useful move is just making the next step visible.</div>
+  `;
+  document.getElementById('action-modal').classList.add('open');
+}
+
+async function copyActionScript(){
+  const text=document.getElementById('action-script')?.textContent || '';
+  try{
+    await navigator.clipboard.writeText(text);
+    showToast('Script copied','ok');
+  }catch{
+    showToast('Select the script and copy it','info');
+  }
 }
 
 /* ── Add / Edit ── */
@@ -1037,7 +1636,7 @@ function notionProps(f){
   const props = {'Name':{title:[{text:{content:f.name}}]}};
   if(f.email) props['Email']={email:f.email};
   if(f.phone) props['Phone']={phone_number:f.phone};
-  if(f.city) props['Current City']={rich_text:[{text:{content:f.city}}]};
+  if(f.city) props['Current City']={multi_select:splitList(f.city.replace(/ · /g, ',')).map(n=>({name:n}))};
   if(f.hometown) props['Hometown']={rich_text:[{text:{content:f.hometown}}]};
   if(f.education) props['Education']={rich_text:[{text:{content:f.education}}]};
   if(f.firstContact) props['First Contact']={rich_text:[{text:{content:f.firstContact}}]};
@@ -1079,7 +1678,7 @@ async function savePerson(){
       showToast('Updated in Notion','ok');
     } else {
       const res = await notionAPI('/pages','POST',{parent:{database_id:DB_ID},properties:props});
-      people.unshift({...fields,id:res.id,notionUrl:res.url,company:[],profession:[]});
+      people.unshift({...fields,id:res.id,notionUrl:res.url,workSector:[]});
       showToast('Added to your Humans DB','ok');
     }
     closeModals(); renderCards();
@@ -1196,18 +1795,40 @@ async function archivePerson(id){
 function closeModals(){
   document.getElementById('add-modal').classList.remove('open');
   document.getElementById('detail-modal').classList.remove('open');
+  document.getElementById('action-modal').classList.remove('open');
 }
 
 /* ── Card click delegation ── */
 document.getElementById('people-grid').addEventListener('click', e=>{
   const card = e.target.closest('.person-card');
-  if(card) openDetail(card.dataset.id);
+  if(!card) return;
+  if(selectMode){
+    const checked=!selectedPeople.has(card.dataset.id);
+    togglePersonSelection(card.dataset.id, checked);
+    const box=card.querySelector('.select-check');
+    if(box) box.checked=checked;
+    return;
+  }
+  openDetail(card.dataset.id);
+});
+
+document.querySelectorAll('.stat-card[data-stat]').forEach(card=>{
+  card.addEventListener('keydown', e=>{
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      setStatFilter(card.dataset.stat);
+    }
+  });
 });
 
 /* ── Keyboard ── */
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModals(); });
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.suggest-field')) document.getElementById('city-suggestions')?.classList.remove('open');
+});
 
 /* ── Init ── */
+renderCustomTagFilters();
 initAuth().then(authed => { if(authed) loadPeople(); });
 </script>
 </body>
