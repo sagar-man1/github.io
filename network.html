@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>People Connector</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2d5a8e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="People">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1827,9 +1835,33 @@ document.addEventListener('click', e=>{
   if(!e.target.closest('.suggest-field')) document.getElementById('city-suggestions')?.classList.remove('open');
 });
 
+/* ── PWA ── */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+
+/* ── Share target: prefill quick-add from content shared into the app ── */
+function handleShareTarget(){
+  const params = new URLSearchParams(location.search);
+  const title = params.get('share-title')||'';
+  const text = params.get('share-text')||'';
+  const url = params.get('share-url')||'';
+  if(!title && !text && !url) return;
+  const nameEl = document.getElementById('qa-name');
+  const ctxEl = document.getElementById('qa-context');
+  if(!nameEl || !ctxEl) return;
+  // Heuristic: a short title with no URL is probably the person's name.
+  if(title && title.length<=60 && !/https?:\/\//.test(title)) nameEl.value = title;
+  ctxEl.value = [text, url].filter(Boolean).join(' ').trim();
+  (nameEl.value ? ctxEl : nameEl).focus();
+  showToast('Shared content added to quick add — review and save','info');
+  // Clean the URL so a refresh doesn't re-import.
+  history.replaceState(null, '', location.pathname);
+}
+
 /* ── Init ── */
 renderCustomTagFilters();
-initAuth().then(authed => { if(authed) loadPeople(); });
+initAuth().then(authed => { if(authed){ loadPeople(); } handleShareTarget(); });
 </script>
 </body>
 </html>
