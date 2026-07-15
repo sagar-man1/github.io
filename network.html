@@ -525,6 +525,230 @@
   }
   .export-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+  .desktop-tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--tag-default-bg);
+    border-radius: var(--radius-pill);
+    padding: 3px;
+  }
+  .tab-btn {
+    padding: 6px 18px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .screen-panel { display: none; }
+  .screen-panel.active { display: block; }
+  .section-intro {
+    margin: 8px 0 18px;
+  }
+  .section-kicker {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+  .today-capture {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .today-capture input {
+    min-width: 150px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    color: var(--text);
+  }
+  .today-capture input:focus { border-color: var(--accent); }
+  .today-capture #qa-name { flex: 2; }
+  .today-capture #qa-context { flex: 3; }
+  .today-capture #qa-next { flex: 2; }
+  .due-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 0 10px;
+  }
+  .due-title { font-size: 15px; font-weight: 600; }
+  .due-count { font-size: 12px; color: var(--text-tertiary); }
+  .due-list,
+  .activity-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .due-row,
+  .activity-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--tag-default-bg);
+  }
+  .due-row:last-child,
+  .activity-row:last-child { border-bottom: 0; }
+  .row-main { min-width: 0; flex: 1; }
+  .row-title { font-size: 14px; font-weight: 500; }
+  .row-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .stale-pill {
+    font-size: 12px;
+    color: var(--error);
+    background: var(--error-bg);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .city-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .city-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .city-card:hover { border-color: var(--accent); }
+  .city-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .city-name { font-size: 16px; font-weight: 600; }
+  .city-count {
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+  }
+  .city-people {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .city-person {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    min-width: 0;
+  }
+  .mini-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+  .activity-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--success-bg);
+    color: var(--success);
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .activity-time {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-family: 'DM Mono', monospace;
+    margin-top: 1px;
+  }
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    grid-template-columns: 1fr 1fr 58px 1fr 1fr;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    z-index: 200;
+  }
+  .mobile-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 6px 0;
+    min-height: 48px;
+    color: var(--text-secondary);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .mobile-tab.active { color: var(--accent); }
+  .mobile-tab-icon { font-size: 18px; line-height: 1; }
+  .mobile-tab-label { font-size: 10px; font-weight: 600; }
+  .mobile-add-wrap { display: flex; align-items: center; justify-content: center; }
+  .mobile-add {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(45,90,142,0.35);
+    margin-top: -14px;
+  }
+
   .bday-badge {
     font-size: 11px;
     color: #6b3a1a;
@@ -712,15 +936,27 @@
     margin-top: 0.75rem;
   }
 
-  @media (max-width: 600px) {
-    .main { padding: 1rem; }
-    .topbar { padding: 0 1rem; }
+  @media (max-width: 700px) {
+    .main { padding: 1rem 1rem 6rem; }
+    .topbar { padding: 0 1rem; height: 52px; }
+    .topbar-brand span,
+    .topbar-actions .btn-primary,
+    .desktop-tabs { display: none; }
+    .topbar-brand { font-size: 16px; font-weight: 600; }
     .form-grid { grid-template-columns: 1fr; }
     .form-grid .full { grid-column: 1; }
     .stats-row { grid-template-columns: repeat(2, 1fr); }
     .activation-head { flex-direction: column; }
     .quick-add { grid-template-columns: 1fr; }
     .next-step-lane { grid-template-columns: 1fr; }
+    .today-capture { display: grid; grid-template-columns: 1fr; }
+    .toolbar-row { align-items: stretch; }
+    .toolbar-controls { width: 100%; justify-content: space-between; }
+    .sort-select { min-width: 0; flex: 1; }
+    .due-row { padding: 12px; }
+    .mobile-nav { display: grid; }
+    .modal-overlay { align-items: flex-end; padding: 0; }
+    .modal { border-radius: 18px 18px 0 0; padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); margin: 0; max-width: 100%; }
   }
   .lock-screen {
   position: fixed; inset: 0;
@@ -765,6 +1001,12 @@
     People Connector
     <span>Humans DB</span>
   </div>
+  <div class="desktop-tabs" role="tablist" aria-label="People Connector views">
+    <button class="tab-btn active" data-view-tab="today" onclick="setView('today')">Today</button>
+    <button class="tab-btn" data-view-tab="people" onclick="setView('people')">People</button>
+    <button class="tab-btn" data-view-tab="cities" onclick="setView('cities')">Cities</button>
+    <button class="tab-btn" data-view-tab="activity" onclick="setView('activity')">Activity</button>
+  </div>
   <div class="topbar-actions">
     <button class="btn" id="sync-btn" onclick="loadPeople(true)">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
@@ -784,98 +1026,131 @@
     Set your proxy URL: open this file, find <code>PROXY_URL</code> at the top of the script, and replace it with your Cloudflare Worker URL.
   </div>
 
-  <section class="activation-panel" aria-label="Quick relationship actions">
-    <div class="activation-head">
-      <div>
-        <div class="activation-title">One small relationship move</div>
-        <div class="activation-sub">Capture the thought before it disappears, or start with a prepared next step.</div>
-      </div>
-      <div class="activation-actions">
-        <button class="btn" onclick="openActionModal('quick-followup')">Follow-up script</button>
-        <button class="btn" onclick="openActionModal('meeting-template')">Meeting prep</button>
-      </div>
+  <section class="screen-panel active" id="view-today">
+    <div class="section-intro">
+      <div class="section-kicker" id="date-line">Today</div>
+      <div class="section-title">Three small moves. That's the whole job.</div>
     </div>
-    <div class="quick-add">
-      <input id="qa-name" placeholder="Name">
-      <input id="qa-context" placeholder="Context, city, role, email, link">
+    <div class="today-capture">
+      <input id="qa-name" placeholder="Just met someone? Name...">
+      <input id="qa-context" placeholder="Context - city, role, where you met">
       <input id="qa-next" placeholder="Next tiny action">
-      <button class="btn btn-primary" onclick="quickAddPerson()">Quick add</button>
+      <button class="btn btn-primary" onclick="quickAddPerson()">Capture</button>
     </div>
     <div class="next-step-lane" id="next-step-lane"></div>
     <div class="activation-footer">
-      <button class="btn" onclick="shuffleNextSteps()">Shuffle</button>
+      <button class="btn" onclick="shuffleNextSteps()">Show me different people</button>
+      <button class="btn" onclick="openActionModal('quick-followup')">Follow-up script</button>
+      <button class="btn" onclick="openActionModal('meeting-template')">Meeting prep</button>
+    </div>
+    <div class="due-head">
+      <div class="due-title">Going quiet</div>
+      <div class="due-count" id="due-count">0 people past 60 days</div>
+    </div>
+    <div class="due-list" id="due-list">
+      <div class="loading-spinner">Loading your contacts...</div>
     </div>
   </section>
 
-  <div class="stats-row">
-    <div class="stat-card active" data-stat="total" onclick="setStatFilter('total')" role="button" tabindex="0"><div class="stat-num" id="s-total">—</div><div class="stat-label">Total</div></div>
-    <div class="stat-card" data-stat="work" onclick="setStatFilter('work')" role="button" tabindex="0"><div class="stat-num" id="s-work">—</div><div class="stat-label">Work</div></div>
-    <div class="stat-card" data-stat="friends" onclick="setStatFilter('friends')" role="button" tabindex="0"><div class="stat-num" id="s-friends">—</div><div class="stat-label">Friends</div></div>
-    <div class="stat-card" data-stat="mentors" onclick="setStatFilter('mentors')" role="button" tabindex="0"><div class="stat-num" id="s-mentors">—</div><div class="stat-label">Mentors</div></div>
-  </div>
-
-  <div class="search-bar">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="text" id="search-input" placeholder="Search name, company, city, education, tags…" oninput="debouncedRender()">
-  </div>
-
-  <div class="filter-row" id="filter-row">
-    <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
-    <button class="filter-btn" data-filter="Close Friend Currently" onclick="setFilter('Close Friend Currently',this)">Close friends</button>
-    <button class="filter-btn" data-filter="Mentor" onclick="setFilter('Mentor',this)">Mentors</button>
-    <button class="filter-btn" data-filter="colleague" onclick="setFilter('colleague',this)">Colleagues</button>
-    <button class="filter-btn" data-filter="Family" onclick="setFilter('Family',this)">Family</button>
-    <button class="filter-btn" data-filter="Friend/Acquaintance" onclick="setFilter('Friend/Acquaintance',this)">Acquaintances</button>
-    <button class="filter-btn" data-filter="IITB Alumni" onclick="setFilter('IITB Alumni',this)">IITB Alumni</button>
-    <button class="filter-btn" data-filter="Mentee" onclick="setFilter('Mentee',this)">Mentees</button>
-    <button class="filter-btn" data-filter="__birthdays" onclick="setFilter('__birthdays',this)">🎂 Birthdays soon</button>
-    <button class="filter-btn" id="more-filters-toggle" onclick="toggleMoreFilters(this)">More ▾</button>
-    <div class="filter-more-group" id="more-filters">
-      <button class="filter-btn" data-filter="Prospective Collaborator" onclick="setFilter('Prospective Collaborator',this)">Prospective Collaborator</button>
-      <button class="filter-btn" data-filter="Current Collaborator" onclick="setFilter('Current Collaborator',this)">Current Collaborator</button>
-      <button class="filter-btn" data-filter="Prospective Client" onclick="setFilter('Prospective Client',this)">Prospective Client</button>
-      <button class="filter-btn" data-filter="We have talked once professionally" onclick="setFilter('We have talked once professionally',this)">Talked once (pro)</button>
-      <button class="filter-btn" data-filter="We work/have worked together professionally" onclick="setFilter('We work/have worked together professionally',this)">Worked together</button>
-      <button class="filter-btn" data-filter="We have talked 1/2 times casually" onclick="setFilter('We have talked 1/2 times casually',this)">Talked casually</button>
-      <button class="filter-btn" data-filter="Close Friend in the past" onclick="setFilter('Close Friend in the past',this)">Close friend (past)</button>
-      <button class="filter-btn" data-filter="Friend in the past- Low Contact" onclick="setFilter('Friend in the past- Low Contact',this)">Friend (past)</button>
-      <button class="filter-btn" data-filter="Friend of Friend" onclick="setFilter('Friend of Friend',this)">Friend of Friend</button>
-      <button class="filter-btn" data-filter="First Call Pending" onclick="setFilter('First Call Pending',this)">First Call Pending</button>
-      <button class="filter-btn" data-filter="In common community group" onclick="setFilter('In common community group',this)">Community</button>
-      <button class="filter-btn" data-filter="Social Media Influencer" onclick="setFilter('Social Media Influencer',this)">Influencer</button>
-      <button class="filter-btn" data-filter="Famous Personality / Mentor - Virtual" onclick="setFilter('Famous Personality / Mentor - Virtual',this)">Virtual Mentor</button>
-      <button class="filter-btn" data-filter="Product Leader" onclick="setFilter('Product Leader',this)">Product Leader</button>
-      <button class="filter-btn" data-filter="Only chatted on text" onclick="setFilter('Only chatted on text',this)">Text only</button>
-      <button class="filter-btn" data-filter="PARFI Contact" onclick="setFilter('PARFI Contact',this)">PARFI</button>
-      <button class="filter-btn" data-filter="Partner" onclick="setFilter('Partner',this)">Partner</button>
+  <section class="screen-panel" id="view-people">
+    <div class="stats-row">
+      <div class="stat-card active" data-stat="total" onclick="setStatFilter('total')" role="button" tabindex="0"><div class="stat-num" id="s-total">-</div><div class="stat-label">Total</div></div>
+      <div class="stat-card" data-stat="work" onclick="setStatFilter('work')" role="button" tabindex="0"><div class="stat-num" id="s-work">-</div><div class="stat-label">Work</div></div>
+      <div class="stat-card" data-stat="friends" onclick="setStatFilter('friends')" role="button" tabindex="0"><div class="stat-num" id="s-friends">-</div><div class="stat-label">Friends</div></div>
+      <div class="stat-card" data-stat="mentors" onclick="setStatFilter('mentors')" role="button" tabindex="0"><div class="stat-num" id="s-mentors">-</div><div class="stat-label">Mentors</div></div>
     </div>
-  </div>
 
-  <div class="bulk-toolbar open" id="bulk-toolbar">
-    <button class="btn" id="bulk-toggle-btn" onclick="toggleSelectMode()">Select multiple</button>
-    <span class="bulk-count" id="bulk-count">0 selected</span>
-    <input id="bulk-tag-input" placeholder="Tag selected people, e.g. Nearby">
-    <button class="btn btn-primary" onclick="applyBulkTag()">Add tag</button>
-    <button class="btn" onclick="clearSelection()">Clear</button>
-  </div>
-
-  <div class="toolbar-row">
-    <div class="result-count" id="result-count"></div>
-    <div class="toolbar-controls">
-      <select class="sort-select" id="sort-select" onchange="renderCards()">
-        <option value="name">Sort: Name A–Z</option>
-        <option value="added">Sort: Recently added</option>
-        <option value="edited">Sort: Recently edited</option>
-        <option value="birthday">Sort: Next birthday</option>
-      </select>
-      <button class="export-btn" onclick="exportCSV()">Export CSV</button>
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search people, companies, cities, topics..." oninput="debouncedRender()">
     </div>
-  </div>
 
-  <div class="people-grid" id="people-grid">
-    <div class="loading-spinner">Loading your contacts…</div>
-  </div>
+    <div class="filter-row" id="filter-row">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" data-filter="Close Friend Currently" onclick="setFilter('Close Friend Currently',this)">Close friends</button>
+      <button class="filter-btn" data-filter="Mentor" onclick="setFilter('Mentor',this)">Mentors</button>
+      <button class="filter-btn" data-filter="colleague" onclick="setFilter('colleague',this)">Colleagues</button>
+      <button class="filter-btn" data-filter="Family" onclick="setFilter('Family',this)">Family</button>
+      <button class="filter-btn" data-filter="Friend/Acquaintance" onclick="setFilter('Friend/Acquaintance',this)">Acquaintances</button>
+      <button class="filter-btn" data-filter="IITB Alumni" onclick="setFilter('IITB Alumni',this)">IITB Alumni</button>
+      <button class="filter-btn" data-filter="Mentee" onclick="setFilter('Mentee',this)">Mentees</button>
+      <button class="filter-btn" data-filter="__birthdays" onclick="setFilter('__birthdays',this)">Birthdays soon</button>
+      <button class="filter-btn" id="more-filters-toggle" onclick="toggleMoreFilters(this)">More</button>
+      <div class="filter-more-group" id="more-filters">
+        <button class="filter-btn" data-filter="Prospective Collaborator" onclick="setFilter('Prospective Collaborator',this)">Prospective Collaborator</button>
+        <button class="filter-btn" data-filter="Current Collaborator" onclick="setFilter('Current Collaborator',this)">Current Collaborator</button>
+        <button class="filter-btn" data-filter="Prospective Client" onclick="setFilter('Prospective Client',this)">Prospective Client</button>
+        <button class="filter-btn" data-filter="We have talked once professionally" onclick="setFilter('We have talked once professionally',this)">Talked once (pro)</button>
+        <button class="filter-btn" data-filter="We work/have worked together professionally" onclick="setFilter('We work/have worked together professionally',this)">Worked together</button>
+        <button class="filter-btn" data-filter="We have talked 1/2 times casually" onclick="setFilter('We have talked 1/2 times casually',this)">Talked casually</button>
+        <button class="filter-btn" data-filter="Close Friend in the past" onclick="setFilter('Close Friend in the past',this)">Close friend (past)</button>
+        <button class="filter-btn" data-filter="Friend in the past- Low Contact" onclick="setFilter('Friend in the past- Low Contact',this)">Friend (past)</button>
+        <button class="filter-btn" data-filter="Friend of Friend" onclick="setFilter('Friend of Friend',this)">Friend of Friend</button>
+        <button class="filter-btn" data-filter="First Call Pending" onclick="setFilter('First Call Pending',this)">First Call Pending</button>
+        <button class="filter-btn" data-filter="In common community group" onclick="setFilter('In common community group',this)">Community</button>
+        <button class="filter-btn" data-filter="Social Media Influencer" onclick="setFilter('Social Media Influencer',this)">Influencer</button>
+        <button class="filter-btn" data-filter="Famous Personality / Mentor - Virtual" onclick="setFilter('Famous Personality / Mentor - Virtual',this)">Virtual Mentor</button>
+        <button class="filter-btn" data-filter="Product Leader" onclick="setFilter('Product Leader',this)">Product Leader</button>
+        <button class="filter-btn" data-filter="Only chatted on text" onclick="setFilter('Only chatted on text',this)">Text only</button>
+        <button class="filter-btn" data-filter="PARFI Contact" onclick="setFilter('PARFI Contact',this)">PARFI</button>
+        <button class="filter-btn" data-filter="Partner" onclick="setFilter('Partner',this)">Partner</button>
+      </div>
+    </div>
+
+    <div class="bulk-toolbar open" id="bulk-toolbar">
+      <button class="btn" id="bulk-toggle-btn" onclick="toggleSelectMode()">Select multiple</button>
+      <span class="bulk-count" id="bulk-count">0 selected</span>
+      <input id="bulk-tag-input" placeholder="Tag selected people, e.g. Nearby">
+      <button class="btn btn-primary" onclick="applyBulkTag()">Add tag</button>
+      <button class="btn" onclick="clearSelection()">Clear</button>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="result-count" id="result-count"></div>
+      <div class="toolbar-controls">
+        <select class="sort-select" id="sort-select" onchange="renderCards()">
+          <option value="name">Sort: Name A-Z</option>
+          <option value="added">Sort: Recently added</option>
+          <option value="edited">Sort: Recently edited</option>
+          <option value="birthday">Sort: Next birthday</option>
+        </select>
+        <button class="export-btn" onclick="exportCSV()">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="people-grid" id="people-grid">
+      <div class="loading-spinner">Loading your contacts...</div>
+    </div>
+  </section>
+
+  <section class="screen-panel" id="view-cities">
+    <div class="section-intro">
+      <div class="section-title">Your people, by city</div>
+      <div class="section-sub">Traveling? See who to meet before you book anything.</div>
+    </div>
+    <div class="city-grid" id="city-grid">
+      <div class="loading-spinner">Loading cities...</div>
+    </div>
+  </section>
+
+  <section class="screen-panel" id="view-activity">
+    <div class="section-intro">
+      <div class="section-title">Recent activity</div>
+      <div class="section-sub">Proof that small moves add up.</div>
+    </div>
+    <div class="activity-list" id="activity-list">
+      <div class="loading-spinner">No activity yet.</div>
+    </div>
+  </section>
 </div>
+
+<nav class="mobile-nav" aria-label="People Connector mobile views">
+  <button class="mobile-tab active" data-view-tab="today" onclick="setView('today')"><span class="mobile-tab-icon">☀</span><span class="mobile-tab-label">Today</span></button>
+  <button class="mobile-tab" data-view-tab="people" onclick="setView('people')"><span class="mobile-tab-icon">⚉</span><span class="mobile-tab-label">People</span></button>
+  <div class="mobile-add-wrap"><button class="mobile-add" onclick="openAddModal()" aria-label="Add person">+</button></div>
+  <button class="mobile-tab" data-view-tab="cities" onclick="setView('cities')"><span class="mobile-tab-icon">⌖</span><span class="mobile-tab-label">Cities</span></button>
+  <button class="mobile-tab" data-view-tab="activity" onclick="setView('activity')"><span class="mobile-tab-icon">≡</span><span class="mobile-tab-label">Activity</span></button>
+</nav>
 
 <!-- Add / Edit modal -->
 <div class="modal-overlay" id="add-modal">
@@ -990,6 +1265,10 @@ let selTags = [];
 let moveShuffleSeed = Number(localStorage.getItem('pc_move_shuffle') || '0');
 let selectMode = false;
 let selectedPeople = new Set();
+let currentView = localStorage.getItem('pc_view') || 'today';
+const STALE_DAYS = 60;
+let touchLog = JSON.parse(localStorage.getItem('pc_touch_log') || '{}');
+let activityLog = JSON.parse(localStorage.getItem('pc_activity_log') || '[]');
 
 /* ── XSS escape ── */
 function escHtml(s){
@@ -1056,6 +1335,82 @@ function showToast(msg, type='ok'){
   t.textContent = msg;
   c.appendChild(t);
   setTimeout(()=>t.remove(), 4000);
+}
+
+function setView(view){
+  currentView = view;
+  localStorage.setItem('pc_view', view);
+  updateViewShell();
+}
+
+function updateViewShell(){
+  document.querySelectorAll('.screen-panel').forEach(panel=>{
+    panel.classList.toggle('active', panel.id === 'view-' + currentView);
+  });
+  document.querySelectorAll('[data-view-tab]').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.viewTab === currentView);
+  });
+  const titles = {today:'Today', people:'People', cities:'Cities', activity:'Activity'};
+  const brand = document.querySelector('.topbar-brand');
+  if(window.innerWidth <= 700 && brand) brand.firstChild.textContent = titles[currentView] || 'People Connector';
+  else if(brand) brand.firstChild.textContent = 'People Connector';
+}
+
+function todayStamp(){
+  return new Date().toISOString().slice(0,10);
+}
+
+function daysSince(dateLike){
+  if(!dateLike) return 999;
+  const date = new Date(dateLike);
+  if(Number.isNaN(date.getTime())) return 999;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const then = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return Math.max(0, Math.round((today - then) / 86400000));
+}
+
+function lastTouchDays(p){
+  return daysSince(touchLog[p.id] || p.lastEdited || p.createdTime);
+}
+
+function agoLabel(days){
+  if(days >= 999) return 'never';
+  if(days === 0) return 'today';
+  if(days === 1) return '1d';
+  if(days < 30) return days + 'd';
+  return Math.round(days / 30) + 'mo';
+}
+
+function howLine(p){
+  return [p.relationshipType?.[0], p.company?.[0] || p.profession?.[0] || p.workSector?.[0], p.city].filter(Boolean).join(' · ');
+}
+
+function addActivity(icon, text){
+  activityLog = [{icon, text, when:new Date().toISOString()}, ...activityLog].slice(0,50);
+  localStorage.setItem('pc_activity_log', JSON.stringify(activityLog));
+}
+
+function logTouch(id){
+  const p = people.find(x=>x.id===id);
+  if(!p) return;
+  touchLog[id] = todayStamp();
+  localStorage.setItem('pc_touch_log', JSON.stringify(touchLog));
+  addActivity('✓', 'You logged a chat with ' + p.name);
+  showToast('Logged — nice one','ok');
+  renderApp();
+}
+
+function renderApp(){
+  updateViewShell();
+  renderCards();
+  renderDueList();
+  renderCities();
+  renderActivity();
+  const dateLine = document.getElementById('date-line');
+  if(dateLine){
+    dateLine.textContent = new Date().toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'});
+  }
 }
 
 /* ── API via proxy ── */
@@ -1160,7 +1515,7 @@ async function loadPeople(isRefresh=false){
       cursor = res.next_cursor;
     }
     people = all.map(pageToP).filter(p=>p.name);
-    renderCards();
+    renderApp();
     if(isRefresh) showToast('Synced '+people.length+' contacts','ok');
   } catch(e){
     grid.innerHTML = `<div class="empty-state"><p>${e.message}</p></div>`;
@@ -1256,6 +1611,8 @@ function renderCards(){
     const relTag = rel ? `<span class="tag" style="${escHtml(tagStyle(rel))}">${escHtml(rel)}</span>` : '';
     const subLine = escHtml(p.company[0]||p.profession[0]||(p.workSector||[])[0]||'');
     const cityLine = p.city ? `<div class="card-sub" style="color:var(--text-tertiary)">📍 ${escHtml(p.city)}</div>` : '';
+    const lastDays = lastTouchDays(p);
+    const dot = lastDays < 14 ? 'var(--success)' : lastDays < STALE_DAYS ? '#c07a1a' : 'var(--error)';
     const bdays = daysUntilBirthday(parseBirthday(p.birthday));
     const bdayBadge = (bdays!==null && bdays<=30) ? `<span class="bday-badge">🎂 ${bdays===0?'Today!':bdays===1?'Tomorrow':'in '+bdays+' days'}</span>` : '';
     const talkChips = p.talkAbout ? `<div class="talk-chips">${p.talkAbout.split(',').map(s=>s.trim()).filter(Boolean).slice(0,3).map(t=>`<span class="talk-chip">💬 ${escHtml(t)}</span>`).join('')}</div>` : '';
@@ -1273,11 +1630,16 @@ function renderCards(){
           ${subLine?`<div class="card-sub">${subLine}</div>`:''}
           ${cityLine}
         </div>
+        <div title="Last touch" style="display:flex;align-items:center;gap:5px;margin-left:auto;flex-shrink:0">
+          <span style="width:8px;height:8px;border-radius:50%;background:${dot}"></span>
+          <span style="font-size:11px;color:var(--text-tertiary);font-family:'DM Mono',monospace">${agoLabel(lastDays)}</span>
+        </div>
       </div>
       <div class="card-tags">${relTag}${bdayBadge}</div>
       ${metaRows.length?`<div class="card-meta">${metaRows.join('')}</div>`:''}
       ${talkChips}
       <div class="card-actions">
+        <button class="micro-btn" onclick="event.stopPropagation();logTouch('${escHtml(p.id)}')">Just talked</button>
         <button class="micro-btn" onclick="event.stopPropagation();openActionModal('initial','${escHtml(p.id)}')">First meeting</button>
         <button class="micro-btn" onclick="event.stopPropagation();openActionModal('followup','${escHtml(p.id)}')">Follow-up</button>
         <button class="micro-btn" onclick="event.stopPropagation();openActionModal('reconnect','${escHtml(p.id)}')">Reconnect</button>
@@ -1338,11 +1700,16 @@ function renderNextSteps(source){
   ];
   lane.innerHTML=picks.map(item=>{
     if(!item.p) return `<div class="next-step"><div class="next-step-kicker">${item.k}</div><div class="next-step-name">${item.title}</div><div class="next-step-note">No obvious contact yet. Search or quick add one.</div><button class="micro-btn" onclick="document.getElementById('search-input').focus()">Find person</button></div>`;
+    const ac = avatarColors(item.p.name);
     return `<div class="next-step" onclick="openDetail('${escHtml(item.p.id)}')" title="Open profile">
       <div class="next-step-top">
-        <div>
+        <div style="display:flex;gap:10px;align-items:center;min-width:0">
+          <div class="mini-avatar" style="width:38px;height:38px;background:${escHtml(ac.bg)};color:${escHtml(ac.tx)}">${escHtml(initials(item.p.name))}</div>
+          <div style="min-width:0">
           <div class="next-step-kicker">${item.k}</div>
           <div class="next-step-name">${escHtml(item.p.name)}</div>
+          <div class="row-sub">${escHtml(howLine(item.p))}</div>
+          </div>
         </div>
         <button class="icon-btn" title="Edit profile" onclick="event.stopPropagation();openAddModal('${escHtml(item.p.id)}')" aria-label="Edit ${escHtml(item.p.name)}">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
@@ -1350,14 +1717,106 @@ function renderNextSteps(source){
       </div>
       <div class="next-step-note">${item.note}</div>
       <button class="micro-btn" onclick="event.stopPropagation();openActionModal('${item.mode}','${escHtml(item.p.id)}')">${item.title}</button>
+      <button class="micro-btn" onclick="event.stopPropagation();logTouch('${escHtml(item.p.id)}')">Just talked</button>
     </div>`;
   }).join('');
+}
+
+function renderDueList(){
+  const list=document.getElementById('due-list');
+  const count=document.getElementById('due-count');
+  if(!list) return;
+  const due=people
+    .map(p=>({...p,_days:lastTouchDays(p)}))
+    .filter(p=>p._days>=STALE_DAYS)
+    .sort((a,b)=>b._days-a._days)
+    .slice(0,6);
+  if(count) count.textContent = `${due.length} people past ${STALE_DAYS} days`;
+  if(!people.length){
+    list.innerHTML='<div class="loading-spinner">Loading your contacts...</div>';
+    return;
+  }
+  if(!due.length){
+    list.innerHTML='<div class="empty-state" style="padding:2rem 1rem"><p>No one is going quiet right now.</p></div>';
+    return;
+  }
+  list.innerHTML=due.map(p=>{
+    const ac=avatarColors(p.name);
+    return `<div class="due-row">
+      <div class="avatar" style="width:36px;height:36px;font-size:12px;background:${escHtml(ac.bg)};color:${escHtml(ac.tx)}">${escHtml(initials(p.name))}</div>
+      <div class="row-main">
+        <div class="row-title">${escHtml(p.name)}</div>
+        <div class="row-sub">${escHtml(howLine(p))}</div>
+      </div>
+      <div class="stale-pill">${agoLabel(p._days)}</div>
+      <button class="micro-btn" onclick="logTouch('${escHtml(p.id)}')">Just talked</button>
+    </div>`;
+  }).join('');
+}
+
+function renderCities(){
+  const grid=document.getElementById('city-grid');
+  if(!grid) return;
+  const cityMap=new Map();
+  people.forEach(p=>{
+    splitList((p.city||'').replace(/ · /g, ',')).forEach(city=>{
+      if(!cityMap.has(city)) cityMap.set(city, []);
+      cityMap.get(city).push(p);
+    });
+  });
+  const cities=[...cityMap.entries()].map(([name,items])=>({name,items})).sort((a,b)=>b.items.length-a.items.length || a.name.localeCompare(b.name));
+  if(!people.length){
+    grid.innerHTML='<div class="loading-spinner">Loading cities...</div>';
+    return;
+  }
+  if(!cities.length){
+    grid.innerHTML='<div class="empty-state"><p>No city data yet.</p></div>';
+    return;
+  }
+  grid.innerHTML=cities.map(city=>`
+    <div class="city-card" onclick="openCity(decodeURIComponent('${encodeURIComponent(city.name)}'))">
+      <div class="city-head">
+        <div class="city-name">📍 ${escHtml(city.name)}</div>
+        <div class="city-count">${city.items.length}</div>
+      </div>
+      <div class="city-people">
+        ${city.items.slice(0,4).map(p=>{
+          const ac=avatarColors(p.name);
+          return `<div class="city-person"><div class="mini-avatar" style="background:${escHtml(ac.bg)};color:${escHtml(ac.tx)}">${escHtml(initials(p.name))}</div><div class="row-sub" style="color:var(--text)">${escHtml(p.name)}<span style="color:var(--text-tertiary)"> · ${escHtml(p.relationshipType[0]||'')}</span></div></div>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function openCity(city){
+  setView('people');
+  const input=document.getElementById('search-input');
+  if(input) input.value=city;
+  renderCards();
+}
+
+function renderActivity(){
+  const list=document.getElementById('activity-list');
+  if(!list) return;
+  const items=activityLog.slice(0,12);
+  if(!items.length){
+    list.innerHTML='<div class="empty-state" style="padding:2rem 1rem"><p>No activity yet. Log a chat to start the trail.</p></div>';
+    return;
+  }
+  list.innerHTML=items.map(item=>`
+    <div class="activity-row">
+      <div class="activity-icon">${escHtml(item.icon||'✓')}</div>
+      <div class="row-main">
+        <div class="row-title">${escHtml(item.text)}</div>
+        <div class="activity-time">${escHtml(agoLabel(daysSince(item.when)))}</div>
+      </div>
+    </div>`).join('');
 }
 
 function shuffleNextSteps(){
   moveShuffleSeed += 1 + Math.floor(Math.random()*11);
   localStorage.setItem('pc_move_shuffle', String(moveShuffleSeed));
-  renderCards();
+  renderApp();
 }
 
 function updateBulkUI(){
@@ -1422,7 +1881,7 @@ async function applyBulkTag(){
     document.getElementById('bulk-tag-input').value='';
     selectedPeople.clear();
     selectMode=false;
-    renderCards();
+    renderApp();
     showToast(`Tagged ${targets.length} people as ${tag}`,'ok');
   }catch(e){
     showToast('Tagging failed: '+e.message,'err');
@@ -1644,7 +2103,7 @@ function notionProps(f){
   const props = {'Name':{title:[{text:{content:f.name}}]}};
   if(f.email) props['Email']={email:f.email};
   if(f.phone) props['Phone']={phone_number:f.phone};
-  if(f.city) props['Current City']={multi_select:splitList(f.city.replace(/ · /g, ',')).map(n=>({name:n}))};
+  if(f.city) props['Current City']={rich_text:[{text:{content:f.city}}]};
   if(f.hometown) props['Hometown']={rich_text:[{text:{content:f.hometown}}]};
   if(f.education) props['Education']={rich_text:[{text:{content:f.education}}]};
   if(f.firstContact) props['First Contact']={rich_text:[{text:{content:f.firstContact}}]};
@@ -1687,9 +2146,12 @@ async function savePerson(){
     } else {
       const res = await notionAPI('/pages','POST',{parent:{database_id:DB_ID},properties:props});
       people.unshift({...fields,id:res.id,notionUrl:res.url,workSector:[]});
+      touchLog[res.id]=todayStamp();
+      localStorage.setItem('pc_touch_log', JSON.stringify(touchLog));
+      addActivity('+', 'Added ' + fields.name + (fields.firstContact ? ' — ' + fields.firstContact : ''));
       showToast('Added to your Humans DB','ok');
     }
-    closeModals(); renderCards();
+    closeModals(); renderApp();
   } catch(e){
     showToast('Save failed: '+e.message,'err');
   } finally {
@@ -1795,7 +2257,7 @@ async function archivePerson(id){
   try {
     await notionAPI('/pages/'+id,'PATCH',{archived:true});
     people = people.filter(p=>p.id!==id);
-    closeModals(); renderCards();
+    closeModals(); renderApp();
     showToast('Contact archived in Notion','ok');
   } catch(e){ showToast('Archive failed: '+e.message,'err'); }
 }
@@ -1861,6 +2323,8 @@ function handleShareTarget(){
 
 /* ── Init ── */
 renderCustomTagFilters();
+updateViewShell();
+window.addEventListener('resize', updateViewShell);
 initAuth().then(authed => { if(authed){ loadPeople(); } handleShareTarget(); });
 </script>
 </body>
