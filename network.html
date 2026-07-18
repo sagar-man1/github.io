@@ -5,60 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>People Connector</title>
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#2d5a8e">
+<meta name="theme-color" content="#295b4c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="People">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" href="/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f6f2;
+    --bg: #f6f4ee;
     --surface: #ffffff;
-    --border: #e8e6df;
-    --border-strong: #d4d1c8;
-    --text: #1a1916;
-    --text-secondary: #6b6860;
-    --text-tertiary: #a09d96;
-    --accent: #2d5a8e;
-    --accent-light: #e8f0f9;
-    --accent-hover: #234972;
-    --success: #2d6a4f;
-    --success-bg: #e8f5ee;
-    --error: #8b2020;
-    --error-bg: #fdf0f0;
-    --info-bg: #eef4fb;
-    --tag-work-bg: #e8f0f9; --tag-work-tx: #1a3d6b;
-    --tag-friend-bg: #e8f5ee; --tag-friend-tx: #1a4d30;
-    --tag-mentor-bg: #f0ebfb; --tag-mentor-tx: #3d1a6b;
-    --tag-family-bg: #fef3e8; --tag-family-tx: #6b3a1a;
-    --tag-default-bg: #f0efe9; --tag-default-tx: #4a4840;
+    --border: #e5e1d6;
+    --border-strong: #d8d3c4;
+    --text: #1c1a15;
+    --text-secondary: #6e6a5e;
+    --text-tertiary: #a49f92;
+    --accent: #295b4c;
+    --accent-light: #e4efe9;
+    --accent-hover: #1d4437;
+    --success: #295b4c;
+    --success-bg: #e4efe9;
+    --error: #8a2a2a;
+    --error-bg: #f8e8e8;
+    --info-bg: #e4efe9;
+    --warm: #b4552d;
+    --warm-bg: #f8ece4;
+    --tag-work-bg: #e9eef4; --tag-work-tx: #2a4463;
+    --tag-friend-bg: #f8ece4; --tag-friend-tx: #8a3d1c;
+    --tag-mentor-bg: #efe9f4; --tag-mentor-tx: #4d2a63;
+    --tag-family-bg: #f4efdc; --tag-family-tx: #7a5f18;
+    --tag-default-bg: #eceade; --tag-default-tx: #4d4a40;
     --radius: 10px;
     --radius-lg: 14px;
     --radius-pill: 999px;
-    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+    --shadow: 0 2px 10px rgba(28,26,21,0.05);
+    --shadow-md: 0 6px 20px rgba(28,26,21,0.08), 0 1px 4px rgba(28,26,21,0.04);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     font-size: 15px;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* ── Top bar ── */
   .topbar {
-    background: var(--surface);
+    background: rgba(246,244,238,0.92);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    height: 60px;
+    padding: 0 28px;
+    height: 62px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -67,20 +71,33 @@
     z-index: 100;
   }
   .topbar-brand {
-    font-size: 15px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--text);
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .topbar-brand span {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    background: var(--accent-light);
-    color: var(--accent);
-    padding: 2px 8px;
-    border-radius: var(--radius-pill);
+  .brand-title {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    background: transparent;
+    color: var(--text);
+    padding: 0;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: 'Spline Sans Mono', monospace;
   }
   .topbar-actions { display: flex; gap: 8px; align-items: center; }
 
@@ -91,13 +108,13 @@
     gap: 6px;
     padding: 8px 16px;
     font-size: 13px;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    border-radius: var(--radius);
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
     cursor: pointer;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
+    background: transparent;
+    color: var(--text-secondary);
     transition: all 0.15s;
     white-space: nowrap;
   }
@@ -106,8 +123,9 @@
   .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
   .btn-primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--bg);
     border-color: var(--accent);
+    box-shadow: 0 2px 8px rgba(41,91,76,0.25);
   }
   .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
   .btn-danger { color: var(--error); border-color: #f0c0c0; }
@@ -120,7 +138,7 @@
   }
 
   /* ── Main layout ── */
-  .main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+  .main { max-width: 1060px; margin: 0 auto; padding: 24px 20px 100px; }
 
   /* ── Stats ── */
   .stats-row {
@@ -144,7 +162,7 @@
     font-size: 26px;
     font-weight: 500;
     color: var(--text);
-    font-family: 'DM Mono', monospace;
+    font-family: 'Spline Sans Mono', monospace;
   }
   .stat-label {
     font-size: 12px;
@@ -172,7 +190,7 @@
     outline: none;
     background: none;
     font-size: 14px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     color: var(--text);
     width: 100%;
   }
@@ -187,7 +205,7 @@
   .filter-btn {
     padding: 5px 14px;
     font-size: 12px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     font-weight: 500;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
@@ -235,7 +253,7 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 14px; font-weight: 500;
     flex-shrink: 0;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Spline Sans Mono', monospace;
   }
   .card-name { font-size: 15px; font-weight: 500; color: var(--text); }
   .card-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
@@ -359,7 +377,7 @@
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     font-size: 13px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     background: var(--bg);
     color: var(--text);
     transition: border-color 0.15s;
@@ -391,7 +409,7 @@
     color: var(--text);
     cursor: pointer;
     display: block;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     font-size: 13px;
     padding: 7px 9px;
     text-align: left;
@@ -415,7 +433,7 @@
   .tag-option {
     padding: 5px 12px;
     font-size: 12px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     font-weight: 500;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
@@ -427,7 +445,7 @@
   .tag-option:hover { border-color: var(--accent); color: var(--accent); }
   .tag-option.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
   .add-tag-row { display: flex; gap: 8px; margin-top: 8px; }
-  .add-tag-row input { flex: 1; padding: 6px 10px; font-size: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; }
+  .add-tag-row input { flex: 1; padding: 6px 10px; font-size: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg); color: var(--text); font-family: 'Instrument Sans', sans-serif; outline: none; }
   .add-tag-row input:focus { border-color: var(--accent); }
 
   .form-actions {
@@ -441,7 +459,7 @@
 
   /* ── Detail modal ── */
   .detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 1.5rem; }
-  .detail-avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 500; font-family: 'DM Mono', monospace; flex-shrink: 0; }
+  .detail-avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 500; font-family: 'Spline Sans Mono', monospace; flex-shrink: 0; }
   .detail-name { font-size: 20px; font-weight: 500; }
   .detail-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 
@@ -468,7 +486,7 @@
     gap: 10px;
   }
   .config-banner code {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Spline Sans Mono', monospace;
     background: rgba(45,90,142,0.1);
     padding: 1px 6px;
     border-radius: 4px;
@@ -502,7 +520,7 @@
   .sort-select {
     padding: 5px 10px;
     font-size: 12px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     font-weight: 500;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
@@ -514,7 +532,7 @@
   .export-btn {
     padding: 5px 12px;
     font-size: 12px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     font-weight: 500;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
@@ -535,7 +553,7 @@
   .tab-btn {
     padding: 6px 18px;
     font-size: 13px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     font-weight: 500;
     border-radius: var(--radius-pill);
     border: 0;
@@ -560,10 +578,11 @@
     letter-spacing: 0.05em;
   }
   .section-title {
-    font-size: 22px;
-    font-weight: 600;
-    margin-top: 2px;
-    line-height: 1.3;
+    font-size: 34px;
+    font-weight: 700;
+    margin-top: 4px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
   .section-sub {
     font-size: 13px;
@@ -571,23 +590,29 @@
     margin-top: 2px;
   }
   .today-capture {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 8px;
     display: flex;
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
     flex-wrap: wrap;
+    box-shadow: var(--shadow);
   }
   .today-capture input {
     min-width: 150px;
     padding: 12px 14px;
-    border: 1px solid var(--border-strong);
+    border: 0;
     border-radius: 12px;
-    background: var(--surface);
+    background: transparent;
     font: inherit;
     font-size: 14px;
     outline: none;
     color: var(--text);
   }
   .today-capture input:focus { border-color: var(--accent); }
+  .today-capture #qa-context { border-left: 1px solid var(--tag-default-bg); border-radius: 0; }
   .today-capture #qa-name { flex: 2; }
   .today-capture #qa-context { flex: 3; }
   .today-capture #qa-next { flex: 2; }
@@ -599,6 +624,8 @@
     margin: 24px 0 10px;
   }
   .due-title { font-size: 15px; font-weight: 600; }
+  .due-title,
+  .section-title .accent-text { color: var(--accent); }
   .due-count { font-size: 12px; color: var(--text-tertiary); }
   .due-list,
   .activity-list {
@@ -629,8 +656,8 @@
   }
   .stale-pill {
     font-size: 12px;
-    color: var(--error);
-    background: var(--error-bg);
+    color: var(--warm);
+    background: var(--warm-bg);
     padding: 3px 10px;
     border-radius: var(--radius-pill);
     white-space: nowrap;
@@ -656,10 +683,96 @@
     gap: 8px;
     margin-bottom: 10px;
   }
+  .city-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0 20px;
+    flex-wrap: wrap;
+  }
+  .suggestion-row,
+  .match-banner {
+    display: none;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 4px 4px 0;
+  }
+  .suggestion-row.open,
+  .match-banner.open { display: flex; }
+  .suggestion-label {
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+  .suggestion-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .suggestion-chip:hover { border-color: var(--accent); background: var(--accent-light); }
+  .match-banner {
+    background: var(--accent-light);
+    border: 1px solid #b9d4c7;
+    border-radius: 12px;
+    padding: 9px 14px;
+    color: var(--accent-hover);
+    font-size: 12.5px;
+  }
+  .link-btn {
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 4px;
+  }
+  .city-add-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 800;
+  }
+  .city-add-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-light); }
+  .city-candidate {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .city-candidate:last-child { border-bottom: 0; }
+  .city-candidate:hover,
+  .city-candidate.selected { background: var(--accent-light); }
   .city-name { font-size: 16px; font-weight: 600; }
   .city-count {
     font-size: 13px;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Spline Sans Mono', monospace;
     color: var(--accent);
     background: var(--accent-light);
     padding: 2px 10px;
@@ -685,7 +798,7 @@
     align-items: center;
     justify-content: center;
     font-size: 10px;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Spline Sans Mono', monospace;
     flex-shrink: 0;
   }
   .activity-icon {
@@ -703,7 +816,7 @@
   .activity-time {
     font-size: 11px;
     color: var(--text-tertiary);
-    font-family: 'DM Mono', monospace;
+    font-family: 'Spline Sans Mono', monospace;
     margin-top: 1px;
   }
   .mobile-nav {
@@ -729,7 +842,7 @@
     padding: 6px 0;
     min-height: 48px;
     color: var(--text-secondary);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
   }
   .mobile-tab.active { color: var(--accent); }
   .mobile-tab-icon { font-size: 18px; line-height: 1; }
@@ -863,7 +976,7 @@
     color: var(--text-secondary);
     padding: 4px 9px;
     font-size: 11px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
@@ -962,7 +1075,7 @@
   position: fixed; inset: 0;
   background: #f7f6f2;
   display: flex; align-items: center; justify-content: center;
-  z-index: 9999; font-family: 'DM Sans', sans-serif;
+  z-index: 9999; font-family: 'Instrument Sans', sans-serif;
 }
 .lock-box {
   background: #fff; border: 1px solid #e8e6df;
@@ -976,7 +1089,7 @@
 .lock-box input {
   width: 100%; padding: 9px 12px; font-size: 14px;
   border: 1px solid #d4d1c8; border-radius: 10px;
-  font-family: 'DM Sans', sans-serif; outline: none;
+  font-family: 'Instrument Sans', sans-serif; outline: none;
   margin-bottom: 10px; text-align: center; letter-spacing: 0.1em;
 }
 .lock-box input:focus { border-color: #2d5a8e; }
@@ -998,8 +1111,8 @@
   
 <div class="topbar">
   <div class="topbar-brand">
-    People Connector
-    <span>Humans DB</span>
+    <span class="brand-mark">p</span>
+    <span class="brand-title">People Connector</span>
   </div>
   <div class="desktop-tabs" role="tablist" aria-label="People Connector views">
     <button class="tab-btn active" data-view-tab="today" onclick="setView('today')">Today</button>
@@ -1029,13 +1142,18 @@
   <section class="screen-panel active" id="view-today">
     <div class="section-intro">
       <div class="section-kicker" id="date-line">Today</div>
-      <div class="section-title">Three small moves. That's the whole job.</div>
+      <div class="section-title">Three small moves.<br><span class="accent-text">That's the whole job.</span></div>
     </div>
     <div class="today-capture">
-      <input id="qa-name" placeholder="Just met someone? Name...">
+      <input id="qa-name" placeholder="Just met someone? Name..." oninput="handleQuickNameInput()">
       <input id="qa-context" placeholder="Context - city, role, where you met">
       <input id="qa-next" placeholder="Next tiny action">
-      <button class="btn btn-primary" onclick="quickAddPerson()">Capture</button>
+      <button class="btn btn-primary" id="qa-capture-btn" onclick="quickAddPerson()">Capture</button>
+    </div>
+    <div class="suggestion-row" id="qa-suggestions"></div>
+    <div class="match-banner" id="qa-match-banner">
+      <span id="qa-match-text"></span>
+      <button class="link-btn" onclick="clearQuickMatch()">New person instead</button>
     </div>
     <div class="next-step-lane" id="next-step-lane"></div>
     <div class="activation-footer">
@@ -1124,9 +1242,12 @@
   </section>
 
   <section class="screen-panel" id="view-cities">
-    <div class="section-intro">
-      <div class="section-title">Your people, by city</div>
-      <div class="section-sub">Traveling? See who to meet before you book anything.</div>
+    <div class="city-toolbar">
+      <div>
+        <div class="section-title">Your people, <span class="accent-text">by city</span></div>
+        <div class="section-sub">Traveling? See who to meet before you book anything.</div>
+      </div>
+      <button class="btn btn-primary" onclick="openCityModal('')">+ Add city</button>
     </div>
     <div class="city-grid" id="city-grid">
       <div class="loading-spinner">Loading cities...</div>
@@ -1216,6 +1337,37 @@
   </div>
 </div>
 
+<!-- City modal -->
+<div class="modal-overlay" id="city-modal">
+  <div class="modal">
+    <div class="modal-title" id="city-modal-title">Add a city</div>
+    <button class="modal-close" onclick="closeCityModal()" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="field full">
+      <label>City *</label>
+      <input id="city-modal-city" placeholder="e.g. Bangalore" oninput="renderCityCandidates()">
+    </div>
+    <div class="section-divider">Pick existing people</div>
+    <div class="field full">
+      <input id="city-modal-search" placeholder="Search your people..." oninput="renderCityCandidates()">
+    </div>
+    <div class="city-candidates" id="city-candidates" style="max-height:240px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-lg);margin-top:8px"></div>
+    <button class="link-btn" id="city-mode-toggle" onclick="toggleCityNewMode()">They're not on my list yet - add new people</button>
+    <div id="city-new-block" style="display:none">
+      <div class="section-divider">Add new people</div>
+      <div class="field full">
+        <label>Names, one per line</label>
+        <textarea id="city-modal-names" rows="4" placeholder="Ravi Kumar&#10;Sana Iyer"></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeCityModal()">Cancel</button>
+      <button class="btn btn-primary" id="city-save-btn" onclick="saveCityPeople()">Save city</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast-container" id="toast-container"></div>
 
 <script>
@@ -1269,6 +1421,10 @@ let currentView = localStorage.getItem('pc_view') || 'today';
 const STALE_DAYS = 60;
 let touchLog = JSON.parse(localStorage.getItem('pc_touch_log') || '{}');
 let activityLog = JSON.parse(localStorage.getItem('pc_activity_log') || '[]');
+let skippedPeople = new Set(JSON.parse(localStorage.getItem('pc_skipped_people') || '[]'));
+let dueExpanded = false;
+let quickMatchId = null;
+let cityModalState = {selected:new Set(), mode:'existing'};
 
 /* ── XSS escape ── */
 function escHtml(s){
@@ -1351,9 +1507,9 @@ function updateViewShell(){
     btn.classList.toggle('active', btn.dataset.viewTab === currentView);
   });
   const titles = {today:'Today', people:'People', cities:'Cities', activity:'Activity'};
-  const brand = document.querySelector('.topbar-brand');
-  if(window.innerWidth <= 700 && brand) brand.firstChild.textContent = titles[currentView] || 'People Connector';
-  else if(brand) brand.firstChild.textContent = 'People Connector';
+  const brandTitle = document.querySelector('.brand-title');
+  if(window.innerWidth <= 700 && brandTitle) brandTitle.textContent = titles[currentView] || 'People Connector';
+  else if(brandTitle) brandTitle.textContent = 'People Connector';
 }
 
 function todayStamp(){
@@ -1401,12 +1557,99 @@ function logTouch(id){
   renderApp();
 }
 
+function skipPerson(id){
+  const p = people.find(x=>x.id===id);
+  if(!p) return;
+  if(skippedPeople.has(id)) skippedPeople.delete(id);
+  else skippedPeople.add(id);
+  localStorage.setItem('pc_skipped_people', JSON.stringify([...skippedPeople]));
+  showToast(skippedPeople.has(id) ? `${p.name} will stay out of Going quiet` : `${p.name} is back in reminders`,'ok');
+  renderApp();
+}
+
+function handleQuickNameInput(){
+  quickMatchId = null;
+  renderQuickSuggestions();
+}
+
+function renderQuickSuggestions(){
+  const name = document.getElementById('qa-name')?.value.trim().toLowerCase() || '';
+  const row = document.getElementById('qa-suggestions');
+  const banner = document.getElementById('qa-match-banner');
+  const bannerText = document.getElementById('qa-match-text');
+  const captureBtn = document.getElementById('qa-capture-btn');
+  if(!row || !banner) return;
+  if(quickMatchId){
+    const p = people.find(x=>x.id===quickMatchId);
+    row.classList.remove('open');
+    row.innerHTML='';
+    banner.classList.add('open');
+    if(bannerText) bannerText.innerHTML = `Adding details to <b>${escHtml(p?.name || 'this person')}</b> - nothing new will be created.`;
+    if(captureBtn) captureBtn.textContent='Add details';
+    return;
+  }
+  banner.classList.remove('open');
+  if(captureBtn) captureBtn.textContent='Capture';
+  if(name.length < 2){
+    row.classList.remove('open');
+    row.innerHTML='';
+    return;
+  }
+  const matches = people
+    .filter(p=>p.name.toLowerCase().includes(name))
+    .slice(0,3);
+  if(!matches.length){
+    row.classList.remove('open');
+    row.innerHTML='';
+    return;
+  }
+  row.classList.add('open');
+  row.innerHTML = `<span class="suggestion-label">Already know:</span>` + matches.map(p=>{
+    const ac=avatarColors(p.name);
+    const hint=[p.company?.[0] || p.profession?.[0], p.city].filter(Boolean).join(', ');
+    return `<button class="suggestion-chip" onclick="pickQuickMatch('${escAttr(p.id)}')">
+      <span class="mini-avatar" style="width:22px;height:22px;background:${escHtml(ac.bg)};color:${escHtml(ac.tx)}">${escHtml(initials(p.name))}</span>
+      ${escHtml(p.name)}${hint?`<span style="color:var(--text-tertiary);font-weight:400"> · ${escHtml(hint)}</span>`:''}
+    </button>`;
+  }).join('');
+}
+
+function pickQuickMatch(id){
+  const p = people.find(x=>x.id===id);
+  if(!p) return;
+  quickMatchId=id;
+  const input=document.getElementById('qa-name');
+  if(input) input.value=p.name;
+  renderQuickSuggestions();
+}
+
+function clearQuickMatch(){
+  quickMatchId=null;
+  renderQuickSuggestions();
+}
+
+function splitCityValue(city){
+  return splitList(String(city || '').replace(/ · /g, ','));
+}
+
+function cityProp(city){
+  const values = splitCityValue(city);
+  return {multi_select: values.map(name=>({name}))};
+}
+
+async function patchPersonCity(person, city){
+  const values = splitCityValue(city);
+  await notionAPI('/pages/'+person.id,'PATCH',{properties:{'Current City':{multi_select:values.map(name=>({name}))}}});
+  person.city = values.join(' · ');
+}
+
 function renderApp(){
   updateViewShell();
   renderCards();
   renderDueList();
   renderCities();
   renderActivity();
+  renderQuickSuggestions();
   const dateLine = document.getElementById('date-line');
   if(dateLine){
     dateLine.textContent = new Date().toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'});
@@ -1632,7 +1875,7 @@ function renderCards(){
         </div>
         <div title="Last touch" style="display:flex;align-items:center;gap:5px;margin-left:auto;flex-shrink:0">
           <span style="width:8px;height:8px;border-radius:50%;background:${dot}"></span>
-          <span style="font-size:11px;color:var(--text-tertiary);font-family:'DM Mono',monospace">${agoLabel(lastDays)}</span>
+          <span style="font-size:11px;color:var(--text-tertiary);font-family:'Spline Sans Mono',monospace">${agoLabel(lastDays)}</span>
         </div>
       </div>
       <div class="card-tags">${relTag}${bdayBadge}</div>
@@ -1726,17 +1969,17 @@ function renderDueList(){
   const list=document.getElementById('due-list');
   const count=document.getElementById('due-count');
   if(!list) return;
-  const due=people
+  const allDue=people
     .map(p=>({...p,_days:lastTouchDays(p)}))
-    .filter(p=>p._days>=STALE_DAYS)
-    .sort((a,b)=>b._days-a._days)
-    .slice(0,6);
-  if(count) count.textContent = `${due.length} people past ${STALE_DAYS} days`;
+    .filter(p=>p._days>=STALE_DAYS && !skippedPeople.has(p.id))
+    .sort((a,b)=>b._days-a._days);
+  const due = dueExpanded ? allDue : allDue.slice(0,5);
+  if(count) count.textContent = `${allDue.length} people past ${STALE_DAYS} days`;
   if(!people.length){
     list.innerHTML='<div class="loading-spinner">Loading your contacts...</div>';
     return;
   }
-  if(!due.length){
+  if(!allDue.length){
     list.innerHTML='<div class="empty-state" style="padding:2rem 1rem"><p>No one is going quiet right now.</p></div>';
     return;
   }
@@ -1749,9 +1992,13 @@ function renderDueList(){
         <div class="row-sub">${escHtml(howLine(p))}</div>
       </div>
       <div class="stale-pill">${agoLabel(p._days)}</div>
-      <button class="micro-btn" onclick="logTouch('${escHtml(p.id)}')">Just talked</button>
+      <button class="micro-btn" onclick="event.stopPropagation();logTouch('${escHtml(p.id)}')">Just talked</button>
+      <button class="micro-btn" onclick="event.stopPropagation();skipPerson('${escHtml(p.id)}')">Skip</button>
     </div>`;
-  }).join('');
+  }).join('') + (allDue.length>5 ? `
+    <button class="btn" style="width:100%;justify-content:center" onclick="dueExpanded=!dueExpanded;renderDueList()">
+      ${dueExpanded ? 'Show less' : 'Show all ' + allDue.length}
+    </button>` : '');
 }
 
 function renderCities(){
@@ -1777,7 +2024,10 @@ function renderCities(){
     <div class="city-card" onclick="openCity(decodeURIComponent('${encodeURIComponent(city.name)}'))">
       <div class="city-head">
         <div class="city-name">📍 ${escHtml(city.name)}</div>
-        <div class="city-count">${city.items.length}</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="city-add-btn" title="Add people to ${escHtml(city.name)}" onclick="event.stopPropagation();openCityModal(decodeURIComponent('${encodeURIComponent(city.name)}'))">+</button>
+          <div class="city-count">${city.items.length}</div>
+        </div>
       </div>
       <div class="city-people">
         ${city.items.slice(0,4).map(p=>{
@@ -1793,6 +2043,100 @@ function openCity(city){
   const input=document.getElementById('search-input');
   if(input) input.value=city;
   renderCards();
+}
+
+function openCityModal(city=''){
+  cityModalState = {selected:new Set(), mode:'existing'};
+  document.getElementById('city-modal-title').textContent = city ? `Add people to ${city}` : 'Add a city';
+  document.getElementById('city-modal-city').value = city;
+  document.getElementById('city-modal-search').value = '';
+  document.getElementById('city-modal-names').value = '';
+  document.getElementById('city-new-block').style.display = 'none';
+  document.getElementById('city-candidates').style.display = 'block';
+  document.getElementById('city-mode-toggle').textContent = "They're not on my list yet - add new people";
+  document.getElementById('city-modal').classList.add('open');
+  renderCityCandidates();
+}
+
+function closeCityModal(){
+  document.getElementById('city-modal').classList.remove('open');
+}
+
+function toggleCityNewMode(){
+  cityModalState.mode = cityModalState.mode === 'existing' ? 'new' : 'existing';
+  const isNew = cityModalState.mode === 'new';
+  document.getElementById('city-new-block').style.display = isNew ? 'block' : 'none';
+  document.getElementById('city-candidates').style.display = isNew ? 'none' : 'block';
+  document.getElementById('city-modal-search').closest('.field').style.display = isNew ? 'none' : 'block';
+  document.getElementById('city-mode-toggle').textContent = isNew ? 'Pick existing people instead' : "They're not on my list yet - add new people";
+}
+
+function renderCityCandidates(){
+  const box=document.getElementById('city-candidates');
+  if(!box) return;
+  const q=document.getElementById('city-modal-search')?.value.trim().toLowerCase() || '';
+  const city=document.getElementById('city-modal-city')?.value.trim() || '';
+  const candidates=people
+    .filter(p=>!q || [p.name, howLine(p)].join(' ').toLowerCase().includes(q))
+    .filter(p=>!city || !splitCityValue(p.city).some(c=>c.toLowerCase()===city.toLowerCase()))
+    .slice(0,40);
+  if(!candidates.length){
+    box.innerHTML='<div class="empty-state" style="padding:1.25rem"><p>No matching people.</p></div>';
+    return;
+  }
+  box.innerHTML=candidates.map(p=>{
+    const ac=avatarColors(p.name);
+    const selected=cityModalState.selected.has(p.id);
+    return `<button class="city-candidate ${selected?'selected':''}" onclick="toggleCityCandidate('${escAttr(p.id)}')">
+      <span class="mini-avatar" style="background:${escHtml(ac.bg)};color:${escHtml(ac.tx)}">${escHtml(initials(p.name))}</span>
+      <span style="min-width:0">
+        <span class="row-title" style="display:block">${escHtml(p.name)}</span>
+        <span class="row-sub" style="display:block">${escHtml(howLine(p) || 'No extra context yet')}</span>
+      </span>
+      <span style="margin-left:auto;color:var(--accent);font-weight:800">${selected?'✓':'+'}</span>
+    </button>`;
+  }).join('');
+}
+
+function toggleCityCandidate(id){
+  if(cityModalState.selected.has(id)) cityModalState.selected.delete(id);
+  else cityModalState.selected.add(id);
+  renderCityCandidates();
+}
+
+async function saveCityPeople(){
+  const city=document.getElementById('city-modal-city').value.trim();
+  if(!city){ document.getElementById('city-modal-city').focus(); return; }
+  const saveBtn=document.getElementById('city-save-btn');
+  saveBtn.disabled=true; saveBtn.textContent='Saving...';
+  try{
+    if(cityModalState.mode === 'new'){
+      const names=document.getElementById('city-modal-names').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
+      if(!names.length){ document.getElementById('city-modal-names').focus(); return; }
+      for(const name of names){
+        const fields={name,city,relationshipType:[],tags:['City add'],company:[],profession:[]};
+        const res=await notionAPI('/pages','POST',{parent:{database_id:DB_ID},properties:notionProps(fields)});
+        people.unshift({...fields,id:res.id,notionUrl:res.url,workSector:[],createdTime:new Date().toISOString()});
+        addActivity('+', 'Added ' + name + ' in ' + city);
+      }
+      showToast(`Added ${names.length} ${names.length===1?'person':'people'} to ${city}`,'ok');
+    } else {
+      const selected=[...cityModalState.selected].map(id=>people.find(p=>p.id===id)).filter(Boolean);
+      if(!selected.length){ showToast('Pick at least one person for this city','info'); return; }
+      for(const person of selected){
+        const merged=[...new Set([...splitCityValue(person.city), city])].join(', ');
+        await patchPersonCity(person, merged);
+        addActivity('⌖', 'Added ' + person.name + ' to ' + city);
+      }
+      showToast(`Updated ${selected.length} ${selected.length===1?'person':'people'} in ${city}`,'ok');
+    }
+    closeCityModal();
+    renderApp();
+  }catch(e){
+    showToast('City save failed: '+e.message,'err');
+  }finally{
+    saveBtn.disabled=false; saveBtn.textContent='Save city';
+  }
 }
 
 function renderActivity(){
@@ -1947,12 +2291,73 @@ function parseQuickContext(context){
   return {email,phone,link,city,company,profession:inferredRole,education,talkAbout,cleanContext};
 }
 
-function quickAddPerson(){
+async function quickAddPerson(){
   const name=document.getElementById('qa-name').value.trim();
   const context=document.getElementById('qa-context').value.trim();
   const next=document.getElementById('qa-next').value.trim();
   if(!name){ document.getElementById('qa-name').focus(); return; }
   const parsed=parseQuickContext(context);
+  if(quickMatchId){
+    const p=people.find(x=>x.id===quickMatchId);
+    if(!p){ clearQuickMatch(); return; }
+    const btn=document.getElementById('qa-capture-btn');
+    if(btn){ btn.disabled=true; btn.textContent='Saving...'; }
+    const nextNote=next ? 'Next tiny action: '+next : '';
+    const contextNote=parsed.cleanContext || context;
+    const mergedNotes=[p.notes, contextNote, nextNote].filter(Boolean).join('\n\n');
+    const props={};
+    if(parsed.email && !p.email) props['Email']={email:parsed.email};
+    if(parsed.phone && !p.phone) props['Phone']={phone_number:parsed.phone};
+    if(parsed.link && !p.link) props['Link to Profile']={url:parsed.link};
+    if(parsed.city){
+      const mergedCity=[...new Set([...splitCityValue(p.city), ...splitCityValue(parsed.city)])].join(', ');
+      props['Current City']=cityProp(mergedCity);
+      p.city=splitCityValue(mergedCity).join(' · ');
+    }
+    if(parsed.education && !p.education) props['Education']={rich_text:[{text:{content:parsed.education}}]};
+    if(parsed.talkAbout && !p.talkAbout) props['Talk about']={rich_text:[{text:{content:parsed.talkAbout}}]};
+    if(contextNote && !p.firstContact) props['First Contact']={rich_text:[{text:{content:contextNote}}]};
+    if(parsed.company){
+      const company=[...new Set([...(p.company||[]), ...splitList(parsed.company)])];
+      props['Company/Companies']={multi_select:company.map(n=>({name:n}))};
+      p.company=company;
+    }
+    if(parsed.profession){
+      const profession=[...new Set([...(p.profession||[]), ...splitList(parsed.profession)])];
+      props['Profession']={multi_select:profession.map(n=>({name:n}))};
+      p.profession=profession;
+    }
+    if(mergedNotes && mergedNotes !== p.notes) props['Notes']={rich_text:[{text:{content:mergedNotes}}]};
+    if(!Object.keys(props).length){
+      showToast('Nothing new to add for '+p.name,'info');
+      if(btn){ btn.disabled=false; btn.textContent='Capture'; }
+      return;
+    }
+    try{
+      await notionAPI('/pages/'+p.id,'PATCH',{properties:props});
+      p.email=p.email||parsed.email;
+      p.phone=p.phone||parsed.phone;
+      p.link=p.link||parsed.link;
+      p.education=p.education||parsed.education;
+      p.talkAbout=p.talkAbout||parsed.talkAbout;
+      p.firstContact=p.firstContact||contextNote;
+      p.notes=mergedNotes;
+      touchLog[p.id]=todayStamp();
+      localStorage.setItem('pc_touch_log', JSON.stringify(touchLog));
+      addActivity('+', 'Added details to ' + p.name);
+      showToast('Updated '+p.name,'ok');
+      quickMatchId=null;
+      document.getElementById('qa-name').value='';
+      document.getElementById('qa-context').value='';
+      document.getElementById('qa-next').value='';
+      renderApp();
+    }catch(e){
+      showToast('Save failed: '+e.message,'err');
+    }finally{
+      if(btn){ btn.disabled=false; btn.textContent='Capture'; }
+    }
+    return;
+  }
   openAddModal();
   document.getElementById('f-name').value=name;
   document.getElementById('f-email').value=parsed.email;
@@ -1971,6 +2376,7 @@ function quickAddPerson(){
   document.getElementById('qa-name').value='';
   document.getElementById('qa-context').value='';
   document.getElementById('qa-next').value='';
+  renderQuickSuggestions();
   document.getElementById('f-email').focus();
 }
 
@@ -2103,7 +2509,7 @@ function notionProps(f){
   const props = {'Name':{title:[{text:{content:f.name}}]}};
   if(f.email) props['Email']={email:f.email};
   if(f.phone) props['Phone']={phone_number:f.phone};
-  if(f.city) props['Current City']={rich_text:[{text:{content:f.city}}]};
+  if(f.city) props['Current City']=cityProp(f.city);
   if(f.hometown) props['Hometown']={rich_text:[{text:{content:f.hometown}}]};
   if(f.education) props['Education']={rich_text:[{text:{content:f.education}}]};
   if(f.firstContact) props['First Contact']={rich_text:[{text:{content:f.firstContact}}]};
@@ -2266,6 +2672,7 @@ function closeModals(){
   document.getElementById('add-modal').classList.remove('open');
   document.getElementById('detail-modal').classList.remove('open');
   document.getElementById('action-modal').classList.remove('open');
+  document.getElementById('city-modal').classList.remove('open');
 }
 
 /* ── Card click delegation ── */
