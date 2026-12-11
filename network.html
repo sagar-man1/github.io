@@ -827,7 +827,7 @@
     right: 0;
     background: var(--surface);
     border-top: 1px solid var(--border);
-    grid-template-columns: 1fr 1fr 58px 1fr 1fr;
+    grid-template-columns: repeat(6,minmax(0,1fr));
     padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
     z-index: 200;
   }
@@ -1094,6 +1094,38 @@
 }
 .lock-box input:focus { border-color: #2d5a8e; }
 .lock-error { font-size: 12px; color: #8b2020; margin-top: 6px; display: none; }
+
+  .career-tabs, .career-controls, .career-heading, .career-filters {
+    display:flex; align-items:center; flex-wrap:wrap; gap:.65rem;
+  }
+  .career-tabs { margin:1rem 0 1.75rem; }
+  .career-tabs [aria-pressed="true"] { color:white; background:var(--accent); }
+  .career-heading { justify-content:space-between; margin-bottom:.9rem; }
+  .career-heading h2, #career-dialog h2 { font-size:1.2rem; margin:0; }
+  .career-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:.75rem; }
+  .career-person { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; padding:1rem;
+    border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--surface); overflow-wrap:anywhere; }
+  .career-person h3 { margin:0; font-size:1rem; }
+  .career-person p, #career-dialog-context, #career-checkpoint p { font-size:.88rem; color:var(--text-secondary); line-height:1.45; }
+  .career-person .career-controls { margin-top:auto; padding-top:.5rem; }
+  .career-filters { margin-bottom:1rem; }
+  .career-filters label, #career-dialog label { display:grid; gap:.35rem; font-size:.85rem; }
+  .career-filters input, .career-filters select, #career-dialog textarea, #career-dialog select, #career-dialog input[type=date] {
+    font:inherit; padding:.65rem; min-width:0; width:100%; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); color:inherit;
+  }
+  #career-more { margin-top:1rem; }
+  #career-checkpoint { margin-top:1.5rem; padding:1rem 0; border-top:1px solid var(--border); }
+  #career-checkpoint summary { cursor:pointer; font-weight:600; }
+  #career-reflections article { margin-top:.75rem; white-space:pre-line; overflow-wrap:anywhere; }
+  #career-dialog { margin:auto; padding:1.5rem; width:min(92vw,460px); max-height:85dvh; border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--surface); color:inherit; }
+  #career-dialog::backdrop { background:rgba(20,29,27,.45); }
+  #career-dialog fieldset { border:0; padding:0; margin:1rem 0; }
+  #career-dialog legend { font-weight:600; }
+  #career-dialog label { margin:.65rem 0; }
+  #career-dialog .career-check { display:flex; align-items:center; }
+  #career-form-error { color:var(--error); }
+  #view-career [hidden], #career-dialog [hidden] { display:none; }
+  @media(max-width:700px){ .career-filters label { width:100%; } .career-tabs .btn { flex:1; white-space:normal; } }
 </style>
 </head>
 <body>
@@ -1117,6 +1149,7 @@
   <div class="desktop-tabs" role="tablist" aria-label="People Connector views">
     <button class="tab-btn active" data-view-tab="today" onclick="setView('today')">Today</button>
     <button class="tab-btn" data-view-tab="people" onclick="setView('people')">People</button>
+    <button class="tab-btn" data-view-tab="career" onclick="setView('career')">Career</button>
     <button class="tab-btn" data-view-tab="cities" onclick="setView('cities')">Cities</button>
     <button class="tab-btn" data-view-tab="activity" onclick="setView('activity')">Activity</button>
   </div>
@@ -1168,6 +1201,43 @@
     <div class="due-list" id="due-list">
       <div class="loading-spinner">Loading your contacts...</div>
     </div>
+  </section>
+
+  <section class="screen-panel" id="view-career" aria-labelledby="career-title">
+    <div class="section-intro">
+      <div class="section-kicker">Career exploration</div>
+      <h1 class="section-title" id="career-title">Who would you enjoy talking to?</h1>
+    </div>
+    <div class="career-tabs" aria-label="Explore your network">
+      <button type="button" class="btn" data-career-mode="faces">Familiar faces</button>
+      <button type="button" class="btn" data-career-mode="discover">Discover people</button>
+      <button type="button" class="btn" data-career-mode="shortlist">People to start with</button>
+    </div>
+    <div id="career-faces">
+      <div class="career-heading"><h2>Who would feel easy to reach out to?</h2>
+        <button class="btn" id="career-shuffle">Shuffle names</button>
+      </div>
+      <div class="career-grid" id="career-face-list"></div>
+    </div>
+    <div id="career-discover" hidden>
+      <div class="career-heading"><h2>Discover people</h2></div>
+      <div class="career-filters">
+        <label>Search your network<input type="search" id="career-search" placeholder="Name, company, role or connection"></label>
+        <label>Show<select id="career-category"><option value="career">Career contacts</option><option value="all">Everyone in Humans</option><option value="inbox">Unreviewed LinkedIn connections</option></select></label>
+      </div>
+      <div class="career-grid" id="career-results"></div>
+      <button class="btn" id="career-more" hidden>Show more people</button>
+    </div>
+    <div id="career-shortlist" hidden>
+      <div class="career-heading"><h2>People to start with</h2></div>
+      <div class="career-grid" id="career-saved"></div>
+    </div>
+    <details id="career-checkpoint">
+      <summary id="career-progress">Five-conversation checkpoint</summary>
+      <p>After five conversations, what energised you? What would you explore further?</p>
+      <div id="career-reflections"></div>
+    </details>
+    <p id="career-status" role="status">Loading contacts…</p>
   </section>
 
   <section class="screen-panel" id="view-people">
@@ -1268,10 +1338,39 @@
 <nav class="mobile-nav" aria-label="People Connector mobile views">
   <button class="mobile-tab active" data-view-tab="today" onclick="setView('today')"><span class="mobile-tab-icon">☀</span><span class="mobile-tab-label">Today</span></button>
   <button class="mobile-tab" data-view-tab="people" onclick="setView('people')"><span class="mobile-tab-icon">⚉</span><span class="mobile-tab-label">People</span></button>
+  <button class="mobile-tab" data-view-tab="career" onclick="setView('career')"><span class="mobile-tab-icon">✧</span><span class="mobile-tab-label">Career</span></button>
   <div class="mobile-add-wrap"><button class="mobile-add" onclick="openAddModal()" aria-label="Add person">+</button></div>
   <button class="mobile-tab" data-view-tab="cities" onclick="setView('cities')"><span class="mobile-tab-icon">⌖</span><span class="mobile-tab-label">Cities</span></button>
   <button class="mobile-tab" data-view-tab="activity" onclick="setView('activity')"><span class="mobile-tab-icon">≡</span><span class="mobile-tab-label">Activity</span></button>
 </nav>
+
+<dialog id="career-dialog" aria-labelledby="career-dialog-title">
+  <form id="career-form">
+    <h2 id="career-dialog-title"></h2>
+    <p id="career-dialog-context"></p>
+    <fieldset id="career-prep-fields">
+      <legend>Why would you like to talk?</legend>
+      <label class="career-check"><input type="checkbox" name="reason" value="Perspective"> Ask for their perspective</label>
+      <label class="career-check"><input type="checkbox" name="reason" value="Introduction"> Ask who they’d suggest</label>
+      <label>What would you enjoy asking? <small>(optional)</small><textarea name="question" maxlength="1900" rows="2"></textarea></label>
+      <label id="career-review-label">How do you know each other?
+        <select name="relationship"><option value="">Leave connection unreviewed</option></select>
+      </label>
+    </fieldset>
+    <fieldset id="career-log-fields" hidden>
+      <legend>Completed VC, EIR or residency conversation</legend>
+      <label>Conversation date<input name="date" type="date"></label>
+      <label>What stayed with you? <small>(optional)</small><textarea name="reflection" maxlength="1900" rows="3"></textarea></label>
+      <label>One next step <small>(optional)</small><textarea name="nextStep" maxlength="1900" rows="2"></textarea></label>
+    </fieldset>
+    <p id="career-form-error" role="alert"></p>
+    <div class="career-controls">
+      <button type="submit" class="btn btn-primary" id="career-submit">Save</button>
+      <button type="button" class="btn" id="career-remove" hidden>Remove from shortlist</button>
+      <button type="button" class="btn" id="career-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
 
 <!-- Add / Edit modal -->
 <div class="modal-overlay" id="add-modal">
@@ -1497,6 +1596,7 @@ function setView(view){
   currentView = view;
   localStorage.setItem('pc_view', view);
   updateViewShell();
+  renderCareer();
 }
 
 function updateViewShell(){
@@ -1506,7 +1606,7 @@ function updateViewShell(){
   document.querySelectorAll('[data-view-tab]').forEach(btn=>{
     btn.classList.toggle('active', btn.dataset.viewTab === currentView);
   });
-  const titles = {today:'Today', people:'People', cities:'Cities', activity:'Activity'};
+  const titles = {today:'Today', people:'People', cities:'Cities', activity:'Activity', career:'Career'};
   const brandTitle = document.querySelector('.brand-title');
   if(window.innerWidth <= 700 && brandTitle) brandTitle.textContent = titles[currentView] || 'People Connector';
   else if(brandTitle) brandTitle.textContent = 'People Connector';
@@ -1527,11 +1627,12 @@ function daysSince(dateLike){
 }
 
 function lastTouchDays(p){
-  return daysSince(touchLog[p.id] || p.lastEdited || p.createdTime);
+  const dates = [touchLog[p.id], p.lastInteraction, p.careerDate].filter(Boolean).sort();
+  return dates.length ? daysSince(dates[dates.length - 1]) : null;
 }
 
 function agoLabel(days){
-  if(days >= 999) return 'never';
+  if(days === null) return 'Unknown';
   if(days === 0) return 'today';
   if(days === 1) return '1d';
   if(days < 30) return days + 'd';
@@ -1645,6 +1746,7 @@ async function patchPersonCity(person, city){
 
 function renderApp(){
   updateViewShell();
+  renderCareer();
   renderCards();
   renderDueList();
   renderCities();
@@ -1706,6 +1808,16 @@ function pageToP(page){
     notes: txt('Notes','rt'),
     link: txt('Link to Profile','url'),
     birthday: txt('Birthday','rt'),
+    linkedinCompany: txt('LinkedIn company','rt'),
+    linkedinRole: txt('LinkedIn role','rt'),
+    inbox: p['LinkedIn inbox']?.checkbox === true,
+    careerCategory: p['Career network category']?.select?.name || '',
+    careerReasons: txt('Career shortlist reasons','ms'),
+    careerQuestion: txt('Career question','rt'),
+    careerDate: p['Career conversation date']?.date?.start || '',
+    careerReflection: txt('Career reflection','rt'),
+    careerNext: txt('Career next step','rt'),
+    lastInteraction: p['Last Interaction Date']?.date?.start || '',
     companyRelationIds: page.properties['Company']?.relation?.map(r=>r.id) || [],
     createdTime: page.created_time || '',
     lastEdited: page.last_edited_time || '',
@@ -1758,10 +1870,13 @@ async function loadPeople(isRefresh=false){
       cursor = res.next_cursor;
     }
     people = all.map(pageToP).filter(p=>p.name);
+    careerLoaded = true;
+    document.getElementById('career-status').textContent = '';
     renderApp();
     if(isRefresh) showToast('Synced '+people.length+' contacts','ok');
   } catch(e){
-    grid.innerHTML = `<div class="empty-state"><p>${e.message}</p></div>`;
+    grid.textContent = e.message;
+    document.getElementById('career-status').textContent = 'Could not sync contacts. Use Sync to try again.';
     showToast(e.message,'err');
   } finally {
     btn.disabled = false;
@@ -1842,7 +1957,7 @@ function renderCards(){
   document.getElementById('s-friends').textContent = people.filter(isFriendContact).length || 0;
   document.getElementById('s-mentors').textContent = people.filter(isMentorContact).length || 0;
   updateStatCards();
-  renderNextSteps(filtered);
+  renderNextSteps(filtered.filter(p=>!p.inbox));
   updateBulkUI();
   if(!filtered.length){
     grid.innerHTML = `<div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>${people.length?'No matches found':'No contacts loaded yet'}</p></div>`;
@@ -1855,7 +1970,7 @@ function renderCards(){
     const subLine = escHtml(p.company[0]||p.profession[0]||(p.workSector||[])[0]||'');
     const cityLine = p.city ? `<div class="card-sub" style="color:var(--text-tertiary)">📍 ${escHtml(p.city)}</div>` : '';
     const lastDays = lastTouchDays(p);
-    const dot = lastDays < 14 ? 'var(--success)' : lastDays < STALE_DAYS ? '#c07a1a' : 'var(--error)';
+    const dot = lastDays === null ? 'var(--text-tertiary)' : lastDays < 14 ? 'var(--success)' : lastDays < STALE_DAYS ? '#c07a1a' : 'var(--error)';
     const bdays = daysUntilBirthday(parseBirthday(p.birthday));
     const bdayBadge = (bdays!==null && bdays<=30) ? `<span class="bday-badge">🎂 ${bdays===0?'Today!':bdays===1?'Tomorrow':'in '+bdays+' days'}</span>` : '';
     const talkChips = p.talkAbout ? `<div class="talk-chips">${p.talkAbout.split(',').map(s=>s.trim()).filter(Boolean).slice(0,3).map(t=>`<span class="talk-chip">💬 ${escHtml(t)}</span>`).join('')}</div>` : '';
@@ -1969,7 +2084,7 @@ function renderDueList(){
   const list=document.getElementById('due-list');
   const count=document.getElementById('due-count');
   if(!list) return;
-  const allDue=people
+  const allDue=people.filter(p=>!p.inbox)
     .map(p=>({...p,_days:lastTouchDays(p)}))
     .filter(p=>p._days>=STALE_DAYS && !skippedPeople.has(p.id))
     .sort((a,b)=>b._days-a._days);
@@ -2342,8 +2457,6 @@ async function quickAddPerson(){
       p.talkAbout=p.talkAbout||parsed.talkAbout;
       p.firstContact=p.firstContact||contextNote;
       p.notes=mergedNotes;
-      touchLog[p.id]=todayStamp();
-      localStorage.setItem('pc_touch_log', JSON.stringify(touchLog));
       addActivity('+', 'Added details to ' + p.name);
       showToast('Updated '+p.name,'ok');
       quickMatchId=null;
@@ -2552,8 +2665,6 @@ async function savePerson(){
     } else {
       const res = await notionAPI('/pages','POST',{parent:{database_id:DB_ID},properties:props});
       people.unshift({...fields,id:res.id,notionUrl:res.url,workSector:[]});
-      touchLog[res.id]=todayStamp();
-      localStorage.setItem('pc_touch_log', JSON.stringify(touchLog));
       addActivity('+', 'Added ' + fields.name + (fields.firstContact ? ' — ' + fields.firstContact : ''));
       showToast('Added to your Humans DB','ok');
     }
@@ -2728,9 +2839,219 @@ function handleShareTarget(){
   history.replaceState(null, '', location.pathname);
 }
 
+const careerView = document.getElementById('view-career');
+const careerDialog = document.getElementById('career-dialog');
+const careerForm = document.getElementById('career-form');
+const careerCategory = document.getElementById('career-category');
+const careerSearch = document.getElementById('career-search');
+let careerMode = 'faces';
+let careerLimit = 12;
+let careerLoaded = false;
+let careerPending = false;
+let careerEditing = null;
+let careerSeen = new Set(JSON.parse(sessionStorage.getItem('pc_career_seen') || '[]'));
+let careerHand = JSON.parse(sessionStorage.getItem('pc_career_hand') || '[]');
+
+function onShortlist(p) { return Boolean(p.careerReasons?.length); }
+
+function facePool() {
+  const excluded = ['Ended','Reduce time on this relationship',"I know them they don't know me",'Famous Personality / Mentor - Virtual','Social Media Influencer'];
+  return people.filter(p => !p.inbox && !onShortlist(p) && !p.careerDate &&
+    !p.relationshipType?.some(tag => excluded.includes(tag)));
+}
+
+function dealFaces() {
+  const pool = facePool();
+  let remaining = pool.filter(p => !careerSeen.has(p.id));
+  if (!remaining.length) {
+    careerSeen.clear();
+    remaining = pool.slice();
+  }
+  careerHand = [];
+  while (careerHand.length < 3 && remaining.length) {
+    const index = Math.floor(Math.random() * remaining.length);
+    const [person] = remaining.splice(index, 1);
+    careerHand.push(person.id);
+    careerSeen.add(person.id);
+  }
+  sessionStorage.setItem('pc_career_hand', JSON.stringify(careerHand));
+  sessionStorage.setItem('pc_career_seen', JSON.stringify([...careerSeen]));
+}
+
+function careerRole(p) {
+  return [p.linkedinRole || p.profession?.[0], p.linkedinCompany || p.company?.[0]].filter(Boolean).join(' · ');
+}
+
+function careerConnection(p) {
+  const context = [...(p.relationshipType || []), p.firstContact].filter(Boolean).join(' · ');
+  return [p.inbox ? 'Unreviewed LinkedIn connection' : '', context].filter(Boolean).join(' · ') || 'No relationship context recorded';
+}
+
+function careerCard(p) {
+  const id = escAttr(p.id);
+  const button = (action, label) => `<button class="micro-btn" data-person="${id}" data-career-action="${action}">${label}</button>`;
+  const context = [careerRole(p), careerConnection(p), p.careerCategory, (p.careerReasons || []).join(' + '), p.careerQuestion].filter(Boolean);
+  const profile = /^https?:\/\//i.test(p.link || '') ? `<a class="micro-btn" href="${escAttr(p.link)}" target="_blank" rel="noopener noreferrer">Profile</a>` : '';
+  return `<article class="career-person"><h3>${escHtml(p.name)}</h3>
+    ${context.map(line => `<p>${escHtml(line)}</p>`).join('')}
+    <div class="career-controls">${button('prepare', onShortlist(p) ? 'Edit shortlist entry' : 'Add to shortlist')}
+    ${onShortlist(p) || p.careerDate ? button('log', p.careerDate ? 'Edit reflection' : 'Log conversation') : ''}
+    ${profile}</div></article>`;
+}
+
+function careerCards(id, list, empty) {
+  document.getElementById(id).innerHTML = list.length ? list.map(careerCard).join('') : `<p>${escHtml(empty)}</p>`;
+}
+
+function renderDiscovery() {
+  const filter = careerCategory.value;
+  const query = careerSearch.value.trim().toLowerCase();
+  const matches = people.filter(p => {
+    const inGroup = filter === 'all' || (filter === 'career' && p.careerCategory) ||
+      (filter === 'inbox' && p.inbox) || p.careerCategory === filter;
+    return inGroup && (!query || [p.name, careerRole(p), careerConnection(p), p.careerCategory, p.notes, ...(p.tags || [])]
+      .some(s => s?.toLowerCase().includes(query)));
+  }).sort((a,b) => a.name.localeCompare(b.name));
+  careerCards('career-results', matches.slice(0,careerLimit), 'No matches here. Try everyone in Humans or another search.');
+  document.getElementById('career-more').hidden = matches.length <= careerLimit;
+}
+
+function renderCareer() {
+  if (currentView !== 'career') return;
+  for (const button of careerView.querySelectorAll('[data-career-mode]')) {
+    const mode = button.dataset.careerMode;
+    button.setAttribute('aria-pressed', String(mode === careerMode));
+    document.getElementById('career-' + mode).hidden = mode !== careerMode;
+  }
+  if (!careerLoaded) return;
+  const options = [...new Set(people.map(p => p.careerCategory).filter(Boolean))].sort();
+  const selected = careerCategory.value;
+  careerCategory.length = 3;
+  options.forEach(value => careerCategory.add(new Option(value, value)));
+  careerCategory.value = [...careerCategory.options].some(o => o.value === selected) ? selected : 'career';
+  if (careerMode === 'faces') {
+    const pool = facePool();
+    const ids = new Set(pool.map(p => p.id));
+    careerHand = careerHand.filter(id => ids.has(id));
+    if (!careerHand.length && pool.length) dealFaces();
+    careerCards('career-face-list', careerHand.map(getPerson), 'No more familiar faces here. Discover people to review a connection.');
+    document.getElementById('career-shuffle').disabled = pool.length <= careerHand.length;
+  } else if (careerMode === 'discover') {
+    renderDiscovery();
+  } else {
+    careerCards('career-saved', people.filter(onShortlist), 'Add someone from Familiar faces or Discover people to start your list.');
+  }
+  const conversations = people.filter(p => p.careerDate).sort((a,b) => a.careerDate.localeCompare(b.careerDate));
+  document.getElementById('career-progress').textContent = `${conversations.length} of 5 people spoken with · Reflections`;
+  document.getElementById('career-reflections').innerHTML = conversations.map(p => `<article>
+    <strong>${escHtml(p.name)}</strong> · ${escHtml(p.careerDate)}
+    ${p.careerReflection ? `<p>${escHtml(p.careerReflection)}</p>` : ''}
+    ${p.careerNext ? `<p>Next step · ${escHtml(p.careerNext)}</p>` : ''}
+    <button class="micro-btn" data-career-action="log" data-person="${escAttr(p.id)}">Edit reflection</button></article>`).join('');
+}
+
+function openCareerEditor(person, mode) {
+  const log = mode === 'log';
+  const fields = careerForm.elements;
+  careerEditing = {id:person.id, mode};
+  careerForm.reset();
+  document.getElementById('career-dialog-title').textContent = person.name;
+  document.getElementById('career-dialog-context').textContent = [careerConnection(person), careerRole(person)].filter(Boolean).join(' · ');
+  document.getElementById('career-prep-fields').hidden = log;
+  document.getElementById('career-log-fields').hidden = !log;
+  document.getElementById('career-form-error').textContent = '';
+  careerForm.querySelectorAll('[name=reason]').forEach(input => input.checked = person.careerReasons?.includes(input.value) || false);
+  fields.question.value = person.careerQuestion || '';
+  document.getElementById('career-review-label').hidden = !person.inbox;
+  fields.relationship.length = 1;
+  REL_TYPES.forEach(type => fields.relationship.add(new Option(type, type)));
+  const now = new Date();
+  const localDay = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  fields.date.max = localDay;
+  fields.date.required = log;
+  fields.date.value = log ? person.careerDate || localDay : '';
+  fields.reflection.value = person.careerReflection || '';
+  fields.nextStep.value = person.careerNext || '';
+  document.getElementById('career-remove').hidden = log || !onShortlist(person);
+  document.getElementById('career-submit').textContent = log ? 'Save conversation' : 'Save to shortlist';
+  careerDialog.showModal();
+}
+
+function careerText(value) {
+  return {rich_text:value ? [{text:{content:value.trim()}}] : []};
+}
+
+async function saveCareer(remove = false) {
+  if (careerPending || !careerEditing) return;
+  const {id, mode} = careerEditing;
+  const person = getPerson(id);
+  const fields = careerForm.elements;
+  const error = document.getElementById('career-form-error');
+  const properties = {};
+  if (remove) {
+    properties['Career shortlist reasons'] = {multi_select:[]};
+  } else if (mode === 'log') {
+    properties['Career conversation date'] = {date:{start:fields.date.value}};
+    properties['Career reflection'] = careerText(fields.reflection.value);
+    properties['Career next step'] = careerText(fields.nextStep.value);
+  } else {
+    const reasons = [...careerForm.querySelectorAll('[name=reason]:checked')].map(el => ({name:el.value}));
+    if (!reasons.length) { error.textContent = 'Choose at least one reason to add this person.'; return; }
+    properties['Career shortlist reasons'] = {multi_select:reasons};
+    properties['Career question'] = careerText(fields.question.value);
+    if (person.inbox && fields.relationship.value) {
+      const labels = new Set([...person.relationshipType, fields.relationship.value]);
+      properties['Relationship Type'] = {multi_select:[...labels].map(name => ({name}))};
+      properties['LinkedIn inbox'] = {checkbox:false};
+    }
+  }
+  careerPending = true;
+  error.textContent = 'Saving to Notion…';
+  for (const element of careerForm.elements) element.disabled = true;
+  try {
+    const page = await notionAPI('/pages/' + id, 'PATCH', {properties});
+    const index = people.findIndex(p => p.id === id);
+    if (index >= 0) people[index] = pageToP(page);
+    careerDialog.close();
+    renderApp();
+    showToast(remove ? 'Removed from shortlist' : 'Saved to Notion', 'ok');
+  } catch (e) {
+    error.textContent = 'Could not save. Your draft is here. ' + e.message;
+  } finally {
+    for (const element of careerForm.elements) element.disabled = false;
+    careerPending = false;
+  }
+}
+
+careerView.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.careerMode) {
+    careerMode = button.dataset.careerMode;
+    renderCareer();
+  } else if (button.id === 'career-shuffle') {
+    dealFaces();
+    renderCareer();
+  } else if (button.id === 'career-more') {
+    careerLimit += 24;
+    renderDiscovery();
+  } else if (button.dataset.careerAction) {
+    const person = getPerson(button.dataset.person);
+    if (person) openCareerEditor(person, button.dataset.careerAction);
+  }
+});
+for (const control of [careerCategory, careerSearch]) {
+  control.addEventListener('input', () => { careerLimit = 12; renderDiscovery(); });
+}
+careerForm.addEventListener('submit', event => { event.preventDefault(); saveCareer(); });
+document.getElementById('career-remove').addEventListener('click', () => saveCareer(true));
+document.getElementById('career-cancel').addEventListener('click', () => careerDialog.close());
+careerDialog.addEventListener('cancel', event => { if (careerPending) event.preventDefault(); });
+
 /* ── Init ── */
 renderCustomTagFilters();
 updateViewShell();
+renderCareer();
 window.addEventListener('resize', updateViewShell);
 initAuth().then(authed => { if(authed){ loadPeople(); } handleShareTarget(); });
 </script>
